@@ -1,0 +1,383 @@
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0f0f0f center top;
+        color: #808080;
+        font:
+          12px/20px "Lucida Grande",
+          Helvetica,
+          Arial,
+          Verdana,
+          sans-serif;
+      }
+      #site {
+        max-width: 1000px;
+        margin: auto;
+        background: #111213;
+      }
+      header {
+        height: 110px;
+        padding: 40px 20px 0 30px;
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        z-index: 4;
+      }
+      a {
+        color: #0099cc;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      nav {
+        display: flex;
+        font:
+          13px/1 "Lucida Grande",
+          "Lucida Sans Unicode",
+          Verdana,
+          sans-serif;
+      }
+      nav a {
+        display: block;
+        color: #ddd;
+        padding: 10px 20px;
+      }
+      nav a:hover,
+      nav a:focus {
+        color: #f52887;
+        text-decoration: none;
+      }
+      nav div {
+        position: relative;
+        height: 36px;
+      }
+      nav span {
+        display: none;
+        position: absolute;
+        top: 33px;
+        left: 0;
+        width: 180px;
+        background: #222;
+        box-shadow: 3px 4px 6px #0004;
+      }
+      nav div:hover span,
+      nav div:focus-within span {
+        display: block;
+      }
+      nav span a {
+        line-height: 1.25;
+        border: 2px solid #222;
+      }
+      nav span a:hover,
+      nav span a:focus {
+        background: #f52887;
+        color: white;
+      }
+      #slider {
+        position: relative;
+        aspect-ratio: 1000/360;
+        overflow: hidden;
+      }
+      #slider img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.5s;
+      }
+      #slider img.active {
+        opacity: 1;
+      }
+      button {
+        cursor: pointer;
+      }
+      #slider button {
+        border: 0;
+        padding: 0;
+        background-color: transparent;
+      }
+      #slider > button {
+        position: absolute;
+        top: calc(50% - 17px);
+        left: 10px;
+        width: 31px;
+        height: 34px;
+        opacity: 0;
+        background: var(--arrows) no-repeat;
+      }
+      #slider > button.next {
+        right: 10px;
+        left: auto;
+        background-position: right;
+      }
+      #slider:hover > button,
+      #slider > button:focus {
+        opacity: 1;
+      }
+      #dots {
+        position: absolute;
+        bottom: 30px;
+        left: 87%;
+        display: flex;
+        gap: 3px;
+      }
+      #dots button {
+        height: 20px;
+        width: 20px;
+        background: var(--bullets) no-repeat;
+      }
+      #dots button.active {
+        background-position: -20px 0;
+      }
+      .welcome {
+        display: grid;
+        grid-template-columns: 480px 480px;
+        padding: 20px 0 20px 20px;
+        align-items: start;
+      }
+      .welcome img {
+        margin: 10px;
+        width: 460px;
+      }
+      .watch {
+        justify-self: end;
+        margin: 25px 10px 0 0;
+        background: #e4287c var(--arrow) no-repeat right bottom;
+        color: white;
+        padding: 16px 65px 16px 25px;
+        font-size: 16px;
+      }
+      .watch:hover {
+        background-color: #f52887;
+        text-decoration: none;
+      }
+      #content {
+        background: white;
+        padding: 30px;
+        display: grid;
+        grid-template-columns: minmax(0, 620px) minmax(0, 300px);
+        gap: 20px;
+      }
+      #content.full {
+        display: block;
+        padding: 30px 20px;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 10px 0;
+        line-height: normal;
+        font-weight: 400;
+        color: #303030;
+      }
+      h1 {
+        font-size: 2.4em;
+        color: #f52887;
+      }
+      h2 {
+        font-size: 2em;
+      }
+      h3 {
+        font-size: 1.6em;
+      }
+      h4 {
+        font-size: 1.4em;
+      }
+      h1 a,
+      h2 a {
+        color: #303030;
+      }
+      p {
+        margin: 0 0 15px;
+        overflow-wrap: anywhere;
+      }
+      hr {
+        border: 0;
+        height: 1px;
+        background: #d8d8d8;
+        margin: 18px 0;
+      }
+      .excerpt {
+        display: flow-root;
+        margin-bottom: 20px;
+      }
+      .excerpt img {
+        float: left;
+        width: 150px;
+        height: 150px;
+        margin: 0 30px 30px 0;
+      }
+      .excerpt h1 {
+        font-size: 24px;
+        margin: 0 0 20px;
+      }
+      .more {
+        font:
+          10px Helvetica,
+          sans-serif;
+        color: #fff;
+        background: #555;
+        padding: 5px 12px;
+      }
+      .more:hover {
+        background: #e4287c;
+      }
+      aside {
+        padding-left: 20px;
+      }
+      aside img,
+      article img {
+        margin: 0 0 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 12px;
+        font-weight: bold;
+      }
+      input {
+        display: block;
+        width: 90%;
+        padding: 6px;
+        border: 1px solid #ddd;
+        background: white;
+      }
+      footer {
+        padding: 10px 20px 18px;
+        background: #0f0f0f;
+        color: #888;
+      }
+      .recent {
+        display: block;
+        min-height: 60px;
+        padding: 7px 0;
+        border-bottom: 1px solid #ddd;
+        color: #5e5e5e;
+      }
+      .recent img {
+        float: left;
+        width: 46px;
+        margin: 0 10px 0 0;
+      }
+      iframe {
+        border: none;
+        width: min(100%, 600px);
+        aspect-ratio: 16/9;
+        display: block;
+        margin: 12px 0;
+      }
+      .player {
+        margin: 18px 0;
+      }
+      .archive img {
+        margin: 15px 0;
+      }
+      small {
+        color: #797979;
+      }
+      .jump {
+        float: right;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 999px) {
+        .welcome {
+          grid-template-columns: 50% 50%;
+          padding: 12px 2%;
+        }
+        .welcome img {
+          width: 96%;
+          margin: 8px 0;
+        }
+        .watch {
+          margin: 5% 0 0;
+        }
+        #content {
+          grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        }
+        nav a {
+          padding: 10px 11px;
+        }
+        #dots {
+          left: auto;
+          right: 4%;
+          bottom: 8%;
+        }
+      }
+      @media (max-width: 810px) {
+        header {
+          height: auto;
+          flex-direction: column;
+          align-items: center;
+          padding: 22px 5px 8px;
+        }
+        nav {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        nav a {
+          padding: 10px 8px;
+        }
+        nav span {
+          right: 0;
+          left: auto;
+        }
+        .welcome {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .welcome img {
+          max-width: 460px;
+        }
+        .watch {
+          margin: 8px 0;
+        }
+        #content {
+          display: block;
+          padding: 20px;
+        }
+        aside {
+          padding: 20px 0 0;
+          border-top: 1px solid #ddd;
+          margin-top: 20px;
+        }
+        .excerpt img {
+          width: 28%;
+          height: auto;
+          margin: 0 16px 12px 0;
+        }
+        .excerpt h1 {
+          font-size: 20px;
+          margin-bottom: 10px;
+        }
+        #slider > button {
+          opacity: 1;
+        }
+        #dots {
+          bottom: 5px;
+        }
+        body {
+          font-size: 14px;
+          line-height: 1.6;
+        }
+        h1 {
+          font-size: 26px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #slider img {
+          transition: none;
+        }
+      }
+    
