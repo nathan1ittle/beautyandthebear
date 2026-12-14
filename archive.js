@@ -342,7 +342,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const $ = (q) => document.querySelector(q),
     image = (n, a = "") =>
       n ? '<img data-img="' + n + '" alt="' + a + '">' : "",
-    link = (k, t) => '<a href="#' + k + '">' + (t || pages[k].title) + "</a>";
+    link = (k, t, back = false) => '<a ' + (back ? 'data-direction="back" ' : "") + 'href="#' + k + '">' + (t || pages[k].title) + "</a>";
   for (const [key, name] of Object.entries({
     arrows: "arrows.png",
     bullets: "bullets.png",
@@ -402,7 +402,15 @@ window.addEventListener("DOMContentLoaded", () => {
   main.tabIndex = -1;
   $("nav").setAttribute("aria-label", "Main");
   document.querySelectorAll("nav div").forEach((group) => {
+    const submenu = group.querySelector("span");
+    if (!submenu) return;
     group.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" && e.target === group.firstElementChild &&
+          matchMedia("(min-width: 811px)").matches) {
+        e.preventDefault();
+        group.classList.remove("dismiss");
+        submenu.querySelector("a").focus();
+      }
       if (e.key === "Escape") {
         group.querySelector("a").focus();
         group.classList.add("dismiss");
@@ -415,6 +423,86 @@ window.addEventListener("DOMContentLoaded", () => {
       if (!group.contains(e.relatedTarget)) group.classList.remove("dismiss");
     });
   });
+  const icons = {
+    forward: "M4 12h16m-7-7 7 7-7 7",
+    back: "M20 12H4m7-7-7 7 7 7",
+    down: "M12 4v16m-7-7 7 7 7-7",
+    up: "M12 20V4m-7 7 7-7 7 7",
+    external: "M14 3h7v7M21 3 10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5",
+    search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6",
+    list: "M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1",
+    prev: "m15 5-7 7 7 7",
+    next: "m9 5 7 7-7 7",
+  };
+  function addIcon(el, name, before = false) {
+    if (el.querySelector("svg")) return;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "action-icon");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", icons[name]);
+    svg.append(path);
+    if (before) el.prepend(svg);
+    else el.append(svg);
+  }
+  function decorateActions() {
+    document.querySelectorAll("a.artist, .footlinks a[href^='https:'], .site-by a, .bio-links a[href^='https:']").forEach(a => addIcon(a, "external"));
+    main.querySelectorAll(".watch, a.learn, a.more, a.jump, .player a, article > a, .episode-links a, aside p a[href='about.html']").forEach((a) => {
+      const direction = a.dataset.direction ||
+        (a.getAttribute("href") === "#watch" ? "down" :
+          a.hostname && a.hostname !== location.hostname ? "external" :
+          a.closest(".episode-links") && a.getAttribute("href") === "episodes.html" ? "list" :
+          "forward");
+      addIcon(a, direction, direction === "back" || direction === "list");
+    });
+    const search = $("#find button");
+    if (search) addIcon(search, "search", true);
+    main.querySelectorAll("#slider > button:not(#pause)").forEach((button) =>
+      addIcon(button, button.classList.contains("next") ? "next" : "prev"));
+  }
+
+  const backToTop = document.createElement("button");
+  backToTop.type = "button";
+  backToTop.id = "back-to-top";
+  backToTop.title = "Back to top";
+  backToTop.setAttribute("aria-label", backToTop.title);
+  addIcon(backToTop, "up");
+  document.body.append(backToTop);
+  const header = $("header");
+  header.tabIndex = -1;
+  backToTop.onclick = () => {
+    header.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  };
+  // Keep player controls and links usable in the floating button's corner.
+  let topFrame;
+  function updateTopButton() {
+    if (topFrame) return;
+    topFrame = requestAnimationFrame(() => {
+      topFrame = null;
+      positionTopButton();
+    });
+  }
+  function positionTopButton() {
+    backToTop.hidden = window.scrollY < Math.min(400, innerHeight * 0.65)
+      && document.activeElement !== backToTop;
+    if (backToTop.hidden) return;
+    const bounds = backToTop.getBoundingClientRect();
+    const blocked = document.documentElement.clientWidth <= 1120 &&
+      [bounds.top, bounds.top + 23, bounds.bottom - 1].some(y =>
+        [bounds.left, bounds.left + 23, bounds.right - 1].some(x =>
+          document.elementsFromPoint(x, y).some(el =>
+            el !== backToTop && el.closest("a, iframe, summary, button, input, video") &&
+            !backToTop.contains(el))));
+    backToTop.classList.toggle("over-control", blocked);
+  }
+  window.addEventListener("scroll", updateTopButton, { passive: true });
+  window.addEventListener("resize", updateTopButton);
+  document.addEventListener("focusin", updateTopButton);
+  updateTopButton();
+
   function improve(home, k) {
     const aside = $("aside h3");
     if (aside) {
@@ -518,7 +606,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     if (k.startsWith("search=")) main.focus();
     document.querySelectorAll("article a[href]").forEach((a) => {
-      if (a.textContent.trim() === "Watch on YouTube ↗")
+      if (a.textContent.trim() === "Watch on YouTube")
         a.setAttribute("aria-label", "Watch on YouTube – " + pages[k].title.replaceAll("&amp;", "&"));
     });
   }
@@ -591,7 +679,7 @@ window.addEventListener("DOMContentLoaded", () => {
         .join("") +
       '</div></div><div class="welcome">' +
       '<p class="intro"><strong>A time capsule of Australian queer arts.</strong> First broadcast in 2008, Beauty &amp; The Bear saw Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little interview artists from across Australia. Explore all eight episodes in this original series archive.</p>' +
-      '<a class="watch" href="#episodes">Watch every episode online<svg class="watch-arrow" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="currentColor"/><path d="M5 10h7V6l6 6-6 6v-4H5z" fill="var(--action)"/></svg></a></div>'
+      '<a class="watch" href="#episodes">Watch every episode online</a></div>'
     );
   }
 
@@ -645,9 +733,9 @@ window.addEventListener("DOMContentLoaded", () => {
     if (i < 0) return "";
     return (
       '<div class="episode-links" role="navigation" aria-label="Browse episodes">' +
-      (i > 0 ? link(groups.episodes[i - 1], "← Episode " + i) : "") +
+      (i > 0 ? link(groups.episodes[i - 1], "Episode " + i, true) : "") +
       link("episodes", "All episodes") +
-      (i < 7 ? link(groups.episodes[i + 1], "Episode " + (i + 2) + " →") : "") +
+      (i < 7 ? link(groups.episodes[i + 1], "Episode " + (i + 2)) : "") +
       "</div>"
     );
   }
@@ -838,7 +926,7 @@ window.addEventListener("DOMContentLoaded", () => {
       return (
         '<div class="player" id="watch"><p>YouTube requires you to sign in and confirm your age to watch Episode 7.</p><a href="' +
         url +
-        '">Watch Episode 7 on YouTube ↗</a></div>'
+        '">Watch Episode 7 on YouTube</a></div>'
       );
     return (
       '<div class="player" id="watch">' +
@@ -856,7 +944,7 @@ window.addEventListener("DOMContentLoaded", () => {
           '" allowfullscreen allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>') +
       '<a href="' +
       url +
-      '">Watch on YouTube ↗</a></div>'
+      '">Watch on YouTube</a></div>'
     );
   }
   // Retain the canonical page controls when the archive is redrawn after a search.
@@ -886,23 +974,81 @@ window.addEventListener("DOMContentLoaded", () => {
   const copy = shareLinks.querySelector("[data-copy]");
   const more = shareLinks.querySelector("[data-share]");
   const feedback = shareLinks.querySelector('[role="status"]');
-  copy.hidden = false;
-  copy.onclick = async () => {
+  let feedbackTimer;
+  async function copyAddress(forInstagram = false) {
+    clearTimeout(feedbackTimer);
+    const hint = "Paste the link into an Instagram message or a Story link sticker.";
     try {
       await navigator.clipboard.writeText(canonical);
-      feedback.textContent = "Link copied";
-      setTimeout(() => { feedback.textContent = ""; }, 2600);
+      feedback.textContent = forInstagram ? "Link copied. " + hint : "Link copied";
+      if (!forInstagram) feedbackTimer = setTimeout(() => { feedback.textContent = ""; }, 3000);
     } catch {
-      window.prompt("Copy this link", canonical);
+      window.prompt(forInstagram ? "Copy this link for Instagram" : "Copy this link", canonical);
+      feedback.textContent = forInstagram ? hint : "";
     }
-  };
-  if (navigator.share) {
-    more.hidden = false;
-    more.onclick = async () => {
-      try { await navigator.share({ title: shareTitle, url: canonical }); }
-      catch (error) { if (error.name !== "AbortError") copy.click(); }
-    };
   }
+  copy.hidden = false;
+  copy.onclick = () => copyAddress();
+  const instagram = document.createElement("button");
+  instagram.type = "button";
+  instagram.title = "Copy link for Instagram";
+  instagram.setAttribute("aria-label", "Instagram – copy link for a message or Story");
+  instagram.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram';
+  instagram.onclick = () => copyAddress(true);
+  shareLinks.querySelector("a").after(instagram);
+
+  const options = document.createElement("div");
+  options.id = "share-options";
+  options.hidden = true;
+  options.setAttribute("role", "group");
+  options.setAttribute("aria-label", "More sharing options");
+  const native = more.cloneNode(true);
+  native.removeAttribute("data-share");
+  native.replaceChildren(native.querySelector("svg"), "Share via device");
+  native.hidden = !navigator.share;
+  native.onclick = async () => {
+    try { await navigator.share({ title: shareTitle, url: canonical }); }
+    catch (error) { if (error.name !== "AbortError") copyAddress(); }
+  };
+  options.append(native, shareLinks.querySelector('a[href^="mailto:"]'));
+  const url = encodeURIComponent(canonical);
+  const title = encodeURIComponent(shareTitle);
+  const message = title + "%20" + url;
+  for (const [label, href] of [
+    ["WhatsApp", "https://wa.me/?text=" + message],
+    ["Threads", "https://www.threads.com/intent/post?text=" + message],
+    ["Bluesky", "https://bsky.app/intent/compose?text=" + message],
+    ["X", "https://twitter.com/intent/tweet?url=" + url + "&text=" + title],
+    ["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + url],
+    ["Reddit", "https://www.reddit.com/submit?url=" + url + "&title=" + title],
+    ["Telegram", "https://t.me/share/url?url=" + url + "&text=" + title],
+  ]) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = label;
+    addIcon(a, "external");
+    options.append(a);
+  }
+  more.after(options);
+  more.hidden = false;
+  more.setAttribute("aria-controls", options.id);
+  more.setAttribute("aria-expanded", "false");
+  more.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More<span class="visually-hidden"> sharing options</span>';
+  function toggleOptions(open) {
+    options.hidden = !open;
+    more.setAttribute("aria-expanded", String(open));
+    updateTopButton();
+  }
+  more.onclick = () => toggleOptions(options.hidden);
+  shareLinks.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !options.hidden) {
+      toggleOptions(false);
+      more.focus();
+    }
+  });
+
   function enablePreview() {
     const frame = document.createElement("iframe");
     frame.title = "Beauty & The Bear series preview";
@@ -915,6 +1061,8 @@ window.addEventListener("DOMContentLoaded", () => {
     if (live) trackPlayback(frame, "350", canonical);
   }
   function render() {
+    toggleOptions(false);
+    feedback.textContent = "";
     clearInterval(timer);
     stopVideo();
     previewBlock?.querySelector("iframe")?.remove();
@@ -934,7 +1082,7 @@ window.addEventListener("DOMContentLoaded", () => {
           .join("") +
         (k === "home"
           ? link("older", "Older stories")
-          : link("home", "Newer stories"));
+          : link("home", "Newer stories", true));
     else if (k === "about" || k === "690")
       c = pages["690"].body.replace("<h2>About</h2>", "<h1>About</h1>");
     else if (p)
@@ -944,8 +1092,8 @@ window.addEventListener("DOMContentLoaded", () => {
         "</h1>" +
         (video[k]
           ? k === "2334"
-            ? '<a class="jump" href="https://www.youtube.com/watch?v=JUmloeMkMU4">Watch on YouTube (age confirmation required) ↗</a>'
-            : '<a class="jump" href="#watch" onclick="event.preventDefault();document.getElementById(\'watch\').scrollIntoView()">Watch now ↓</a>'
+            ? '<a class="jump" href="https://www.youtube.com/watch?v=JUmloeMkMU4">Watch on YouTube (age confirmation required)</a>'
+            : '<a class="jump" href="#watch" onclick="event.preventDefault();document.getElementById(\'watch\').scrollIntoView()">Watch now</a>'
           : "") +
         (p.date
           ? '<small class="byline">From the archive · ' +
@@ -1043,6 +1191,8 @@ window.addEventListener("DOMContentLoaded", () => {
       if (key === "690") a.href = links.about;
       else if (Object.hasOwn(links, key)) a.href = links[key];
     });
+    decorateActions();
+    updateTopButton();
     trackPage(k);
     const anchor = document.getElementById(location.hash.slice(1));
     if (anchor) anchor.scrollIntoView();
