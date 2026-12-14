@@ -590,7 +590,7 @@ window.addEventListener("DOMContentLoaded", () => {
         )
         .join("") +
       '</div></div><div class="welcome">' +
-      '<p class="intro">Beauty &amp; The Bear is Australia’s queer arts TV show, hosted by Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little.</p>' +
+      '<p class="intro"><strong>A time capsule of Australian queer arts.</strong> First broadcast in 2008, Beauty &amp; The Bear saw Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little interview artists from across Australia. Explore all eight episodes in this original series archive.</p>' +
       '<a class="watch" href="#episodes">Watch every episode online<svg class="watch-arrow" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="currentColor"/><path d="M5 10h7V6l6 6-6 6v-4H5z" fill="var(--action)"/></svg></a></div>'
     );
   }

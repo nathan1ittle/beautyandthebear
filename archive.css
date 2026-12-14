@@ -1333,3 +1333,22 @@ main .share-links :is(a,button):is(:hover,:focus-visible):not([hidden]) {
   main .share-links > span:first-child { flex-basis: 100%; }
   main .share-links :is(a,button):not([hidden]) { flex: 1 0 42%; padding-inline: 5px; }
 }
+
+.welcome .intro {
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.welcome .intro strong {
+  display: block;
+  color: #fff;
+  font-size: 1.25em;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+@media (min-width: 811px) {
+  .welcome { grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
+  .welcome .intro { width: auto; max-width: 610px; }
+  .welcome .watch { margin-top: 0; }
+}
