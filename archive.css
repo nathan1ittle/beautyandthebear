@@ -1078,16 +1078,18 @@ main .recent img {
   margin-top: 0;
 }
 article .archive img {
-  margin: 18px 0 0;
+  display: block;
+  margin: 0;
 }
 article .archive > a:has(img) {
   display: block;
+  margin-bottom: 16px;
   width: fit-content;
 }
 article > img {
   display: block;
   height: auto;
-  margin: 16px 0 0;
+  margin: 16px 0;
 }
 article > hr {
   margin: 26px 0;
