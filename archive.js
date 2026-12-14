@@ -331,11 +331,178 @@ window.addEventListener("DOMContentLoaded", () => {
     )
     .join("");
 
+  const descriptions = {
+    "blogpic-aaron.jpg": "Aaron Crocker in dramatic black and red eye make-up",
+    "blogpic-adamcook.jpg": "Adam Cook in a rehearsal room",
+    "blogpic-adamrichard.jpg": "Comedian Adam Richard on stage",
+    "blogpic-batb.jpg":
+      "Nathan Little and Miz Ima Starr against a gold backdrop",
+    "blogpic-blowwaves.jpg":
+      "The Blow Waves performing live under red stage lights",
+    "blogpic-brendabaklava.jpg":
+      "Brenda Baklava on stage in the Brian North feature",
+    "blogpic-djjosh.jpg":
+      "Black and white portrait of DJ Josh in sunglasses and a peaked cap",
+    "blogpic-fairday.jpg":
+      "Miz Ima Starr and Charlotte Dawson hosting the 2009 Fair Day competition in Sydney",
+    "blogpic-glace.jpg": "Glace Chase in a paper crown",
+    "blogpic-haunted.jpg":
+      "Nathan Little and Miz Ima Starr in front of a haunted house",
+    "blogpic-imastarr.jpg": "Miz Ima Starr in a pink wig",
+    "blogpic-jasonsweeney.jpg": "Close-up portrait of Jason Sweeney",
+    "blogpic-jokerlogue.jpg":
+      "Jo Kerlogue’s illustrated collage with a winged figure",
+    "blogpic-juliancrotti.jpg":
+      "Three blue and yellow portraits of Julian Crotti",
+    "blogpic-justinjbear.jpg": "Justin J Bear singing into a microphone",
+    "blogpic-leighwarren.jpg":
+      "A dancer stretching backwards in a rehearsal studio",
+    "blogpic-libby.jpg": "Libby O’Donovan singing under a spotlight",
+    "blogpic-loganbold.jpg": "Logan Bold waving a rainbow flag",
+    "blogpic-margiefischer.jpg": "Margie Fischer in a sepia photograph",
+    "blogpic-midsummacarnival.jpg":
+      "Miz Ima Starr speaking at Midsumma Carnival",
+    "blogpic-nathan.jpg": "Nathan Little reaching towards the camera",
+    "blogpic-selina.jpg": "Selina Jenkins as Beau Heartbreaker",
+    "blogpic-susiekeynes.jpg":
+      "Portrait of Susie Keynes against a blurred landscape",
+    "blogpic-troy.jpg": "Troy-Anthony Baylis with a TV Week cover",
+    "blogpic-vonni.jpg": "Vonni wearing an ornate feathered mask",
+    "blogpic-yanaalana.jpg":
+      "Sarah Ward as Yana Alana holding a framed portrait",
+    "featuredimage-haunted.jpg":
+      "Nathan Little and Miz Ima Starr in front of a haunted house",
+    "featuredimage-libby.jpg": "Libby O’Donovan singing under a spotlight",
+    "featuredimage-blowwaves.jpg":
+      "John Pants, Byron St John and Matt Doll Thomas of The Blowwaves performing live",
+    "batblogophoto.jpg":
+      "Nathan Little and Miz Ima Starr against a gold backdrop",
+  };
+  const main = $("main");
+  main.id = "main";
+  main.tabIndex = -1;
+  $("nav").setAttribute("aria-label", "Main");
+  document.querySelectorAll("nav div").forEach((group) => {
+    group.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        group.querySelector("a").focus();
+        group.classList.add("dismiss");
+      }
+    });
+    group.addEventListener("pointerenter", () =>
+      group.classList.remove("dismiss"),
+    );
+    group.addEventListener("focusout", (e) => {
+      if (!group.contains(e.relatedTarget)) group.classList.remove("dismiss");
+    });
+  });
+  function improve(home, k) {
+    const aside = $("aside h3");
+    if (aside) {
+      const h = document.createElement("h2");
+      h.textContent = aside.textContent;
+      aside.replaceWith(h);
+    }
+    if (home) {
+      const title = document.createElement("h1");
+      title.className = "visually-hidden";
+      title.textContent =
+        k === "home"
+          ? "Beauty & The Bear – Australian queer arts TV show"
+          : "Earlier stories from Beauty & The Bear";
+      main.prepend(title);
+      document.querySelectorAll(".excerpt").forEach((el) => {
+        const old = el.querySelector("h1"),
+          h = document.createElement("h2");
+        h.innerHTML = old.innerHTML;
+        old.replaceWith(h);
+        el.querySelector(".more").setAttribute(
+          "aria-label",
+          "Read more about " + h.textContent,
+        );
+      });
+      const slider = $("#slider");
+      slider.setAttribute("role", "region");
+      slider.setAttribute("aria-label", "Series photos");
+      const pause = document.createElement("button");
+      pause.id = "pause";
+      slider.append(pause);
+      let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function update() {
+        pause.textContent = paused ? "Play" : "Pause";
+        pause.setAttribute("aria-label", pause.textContent + " slideshow");
+        clearInterval(timer);
+        if (!paused)
+          timer = setInterval(() => {
+            if (!slider.matches(":hover,:focus-within")) show(current + 1);
+          }, 6000);
+      }
+      pause.onclick = () => {
+        paused = !paused;
+        update();
+      };
+      update();
+      show(0);
+    }
+    document.querySelectorAll("img[data-img]").forEach((img) => {
+      const description = descriptions[img.dataset.img];
+      if (description) img.alt = description;
+      if (img.closest("#slider")) {
+        img.title = img.alt;
+        const button =
+          document.querySelectorAll("#dots button")[
+            [...document.querySelectorAll("#slider img")].indexOf(img)
+          ];
+        if (button)
+          button.setAttribute(
+            "aria-label",
+            button.getAttribute("aria-label") + " – " + img.alt,
+          );
+      }
+      if (img.closest(".recent")) img.alt = "";
+      if (img.closest(".excerpt")) {
+        const large = img.dataset.img.replace("-150x150", "");
+        if (descriptions[large]) img.alt = descriptions[large];
+      }
+      if (img.closest("article a"))
+        img
+          .closest("a")
+          .setAttribute(
+            "aria-label",
+            img.closest(".archive,.excerpt")?.querySelector("h2")
+              ?.textContent || img.alt,
+          );
+    });
+    document.querySelectorAll("article p").forEach((el) => {
+      if (
+        /^(?:[^.]{0,45}(?:website|official site|profile|on facebook|on myspace)|￼)$/i.test(
+          el.textContent.trim(),
+        )
+      )
+        el.remove();
+    });
+    const watch = $("#watch");
+    if (watch) {
+      watch.tabIndex = -1;
+      const jump = $('a[href="#watch"]');
+      if (jump)
+        jump.onclick = (e) => {
+          e.preventDefault();
+          watch.focus();
+          watch.scrollIntoView();
+        };
+    }
+    if (k.startsWith("search=")) main.focus();
+    document.querySelectorAll("article a[href]").forEach((a) => {
+      if (a.textContent.trim() === "Watch on YouTube ↗")
+        a.setAttribute("aria-label", "Watch on YouTube – " + pages[k].title);
+    });
+  }
   function sidebar(home) {
     return (
       "<aside>" +
       (home
-        ? image("aurora-logo.jpg", "Aurora") +
+        ? '<section class="seen"><h3>As seen on</h3><img class="aurora" src="aurora-logo.jpg" alt="Aurora Community Channel"><img class="foxtel" src="foxtel.svg" alt="Foxtel"><div><img src="c31-melbourne.png" alt="Channel 31 Melbourne"><img src="tvs.svg" alt="Television Sydney (TVS)"></div><p>Channel 31 Melbourne<br>Television Sydney<br>Channel 31 Adelaide</p></section>' +
           "<p>" +
           intro +
           " " +
@@ -364,9 +531,12 @@ window.addEventListener("DOMContentLoaded", () => {
   function show(i) {
     current = (i + slides.length) % slides.length;
     for (const sel of ["#slider img", "#dots button"])
-      document
-        .querySelectorAll(sel)
-        .forEach((e, j) => e.classList.toggle("active", j === current));
+      document.querySelectorAll(sel).forEach((e, j) => {
+        e.classList.toggle("active", j === current);
+        if (e.tagName === "IMG")
+          e.setAttribute("aria-hidden", String(j !== current));
+        else e.setAttribute("aria-pressed", String(j === current));
+      });
   }
   function hero() {
     return (
@@ -396,10 +566,7 @@ window.addEventListener("DOMContentLoaded", () => {
         )
         .join("") +
       '</div></div><div class="welcome">' +
-      image(
-        "sparky-intro.png",
-        "Beauty & The Bear is Australia’s queer arts TV show, coming soon to Aurora (183) on Foxtel, Austar & Optus Digital Networks.",
-      ) +
+      '<p class="intro">Beauty &amp; The Bear is Australia’s queer arts TV show, hosted by Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little.</p>' +
       '<a class="watch" href="#episodes">Watch every episode online</a></div>'
     );
   }
@@ -420,7 +587,7 @@ window.addEventListener("DOMContentLoaded", () => {
           "</h2><p>" +
           p.lead +
           "</p>" +
-          link(k, image(p.pic, p.title)) +
+          (p.pic ? link(k, image(p.pic, p.title)) : "") +
           "<hr></div>";
   }
   // Send only archive routes, never raw search terms or local preview visits.
@@ -589,7 +756,8 @@ window.addEventListener("DOMContentLoaded", () => {
         (k === "home"
           ? link("older", "Older Entries")
           : link("home", "Newer Entries"));
-    else if (k === "about" || k === "690") c = pages["690"].body;
+    else if (k === "about" || k === "690")
+      c = pages["690"].body.replace("<h2>About</h2>", "<h1>About</h1>");
     else if (p)
       c =
         "<h1>" +
@@ -650,13 +818,7 @@ window.addEventListener("DOMContentLoaded", () => {
     document
       .querySelectorAll("[data-img]")
       .forEach((e) => (e.src = assets[e.dataset.img]));
-    if (home) {
-      show(0);
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-        timer = setInterval(() => {
-          if (!$("#slider").matches(":hover,:focus-within")) show(current + 1);
-        }, 6000);
-    }
+    improve(home, k);
     if ($("#find"))
       $("#find").onsubmit = (e) => {
         e.preventDefault();
@@ -670,7 +832,13 @@ window.addEventListener("DOMContentLoaded", () => {
     trackPage(k);
     window.scrollTo(0, 0);
   }
-  window.addEventListener("hashchange", render);
+  window.addEventListener("hashchange", (e) => {
+    if (
+      location.hash.startsWith("#search=") ||
+      new URL(e.oldURL).hash.startsWith("#search=")
+    )
+      render();
+  });
   window.show = show;
   window.advanceSlide = (delta) => show(current + delta);
   render();
