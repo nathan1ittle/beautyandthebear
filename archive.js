@@ -803,6 +803,8 @@ window.addEventListener("DOMContentLoaded", () => {
       clearInterval(interval);
       if (!frame.isConnected) return;
       if (data === YT.PlayerState.PLAYING) {
+        if (previewBlock?.contains(frame) && $("#pause")?.dataset.action === "pause")
+          $("#pause").click();
         if (!started) {
           started = true;
           send("video_start", target, 0);
@@ -879,7 +881,6 @@ window.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("hashchange", syncGuestMenu);
   }
   const previewBlock = $(".preview-block");
-  const previewMarkup = previewBlock?.innerHTML;
   const canonical = $('link[rel="canonical"]').href;
   const shareTitle = document.title;
   const copy = shareLinks.querySelector("[data-copy]");
@@ -903,30 +904,20 @@ window.addEventListener("DOMContentLoaded", () => {
     };
   }
   function enablePreview() {
-    const start = previewBlock.querySelector(".preview-play");
-    if (!start || location.protocol === "file:") return;
-    start.onclick = (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if ($("#pause")?.dataset.action === "pause") $("#pause").click();
-      const frame = document.createElement("iframe");
-      frame.title = "Beauty & The Bear series preview";
-      frame.allow = "autoplay; encrypted-media; picture-in-picture";
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.src = "https://www.youtube-nocookie.com/embed/" + video["350"] +
-        "?autoplay=1&rel=0" + (live ? "&enablejsapi=1&origin=" + encodeURIComponent(location.origin) : "");
-      start.replaceWith(frame);
-      frame.focus({preventScroll: true});
-      if (live) trackPlayback(frame, "350", canonical);
-    };
+    const frame = document.createElement("iframe");
+    frame.title = "Beauty & The Bear series preview";
+    frame.allow = "encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.src = "https://www.youtube-nocookie.com/embed/" + video["350"] +
+      "?rel=0" + (live ? "&enablejsapi=1&origin=" + encodeURIComponent(location.origin) : "");
+    previewBlock.append(frame);
+    if (live) trackPlayback(frame, "350", canonical);
   }
   function render() {
     clearInterval(timer);
     stopVideo();
-    if (previewBlock?.isConnected && previewBlock.querySelector("iframe")) {
-      previewBlock.innerHTML = previewMarkup;
-    }
+    previewBlock?.querySelector("iframe")?.remove();
     stopVideo = () => {};
     let k = location.hash.startsWith("#search=")
         ? location.hash.slice(1)
