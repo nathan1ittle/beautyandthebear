@@ -105,7 +105,7 @@ window.addEventListener("DOMContentLoaded", () => {
       },
       2306: {
         title: "Episode 3",
-        body: '<p>In the third episode, Miz Ima Starr twirls the proverbial baton with radio producer Logan Bold. Nathan Little tosses the proverbial caber with the fabulous Adam Richard. And to start the show, Ima discovers there’s no proverb that can sum up the multitalented Libby O’Donovan.</p><hr><h2>Libby O’Donovan</h2><p>Hailed by the Sydney Morning Herald as “a powerful, sassy performer”, Libby OʼDonovan has performed for over ten years across Australia and around the world. Her achievements include performances in Tokyo, New York City and Canada with various jazz and Cabaret acts including The Meredith Crocksley Project, Cocoʼs Lunch and her co-creations, Flat on your Bacharach and Women with Standards, for which she won a Green room award for her work as Musical Director.</p><p>Libby has starred as a cabaret and jazz performer in several major festivals including the Edinburgh Fringe, Sydney Spring Festival, Perth International Arts Festival, the International Jazz Educators Convention, Adelaide Cabaret Festival (including working with  New Yorkʼs Jason Robert-Brown and Andrew Lippa), Melbourne Fringe, Adelaide Fringe, and the Wangaratta Jazz Festival. Libby continues to perform Australia-wide as well as fulﬁlling her commitments as a composer, arranger and musical director.</p><p>Official Website</p><p>Coco’s Lunch website</p><img data-img="blogpic-libby.jpg" alt=""><hr><h2>Adam Richard</h2><p>Adam is an accomplished stand up comedian and has appeared regularly on The Glass House, Spicks and Specks and Rove Live.</p><p>After a stint as Triple J\'s Mister Bitch in 2002/2003, Adam is currently a member of the Fox FM breakfast team and has a weekly segment on Channel Ten\'s 9am With David and Kim. Adam and his staffy, Snoops, are currently part of the Melbourne team on Network Ten\'s new series, Celebrity Dog School.</p><p>Snoops is one lucky dog. Adam rescued him from a Melbourne RSPCA animal shelter and Snoops is now an officially adopted doggy.</p><p>Official website</p><img data-img="blogpic-adamrichard.jpg" alt=""><hr><h2>Logan Bold</h2><p>Logan is the producer of radio play Songs in the Blood - winner in the prestigious New York Festivals Radio Broadcasting Awards, achieving a Silver Medal in the category of Radio Feature/Human Relations.  One of only five Australian radio productions to achieve finalist status at the Festival, Songs in the Blood dramatises the true stories of a group of HIV positive and affected women, including mothers, sisters, partners and daughters of HIV positive people.</p><p>Logan is also co-host of Aqueerium, which continues to be the only locally produced GLBTIQ radio program in Adelaide. You can hear it on Radio Adelaide 101.5 FM or via the net at www.radio.adelaide.edu.au every Saturday morning from 11.00 until 12.00</p><p>Songs In The Blood Website</p><img data-img="blogpic-loganbold.jpg" alt=""><hr><h2>Watch the episode online</h2><hr>',
+        body: '<p>In the third episode, Miz Ima Starr twirls the proverbial baton with radio producer Logan Bold. Nathan Little tosses the proverbial caber with the fabulous Adam Richard. And to start the show, Ima discovers there’s no proverb that can sum up the multitalented Libby O’Donovan.</p><hr><h2>Libby O’Donovan</h2><p>Hailed by the Sydney Morning Herald as “a powerful, sassy performer”, Libby OʼDonovan has performed for over ten years across Australia and around the world. Her achievements include performances in Tokyo, New York City and Canada with various jazz and Cabaret acts including The Meredith Crocksley Project, <a href=\'https://www.cocoslunch.com/\'>Cocoʼs Lunch</a> and her co-creations, Flat on your Bacharach and Women with Standards, for which she won a Green room award for her work as Musical Director.</p><p>Libby has starred as a cabaret and jazz performer in several major festivals including the Edinburgh Fringe, Sydney Spring Festival, Perth International Arts Festival, the International Jazz Educators Convention, Adelaide Cabaret Festival (including working with  New Yorkʼs Jason Robert-Brown and Andrew Lippa), Melbourne Fringe, Adelaide Fringe, and the Wangaratta Jazz Festival. Libby continues to perform Australia-wide as well as fulﬁlling her commitments as a composer, arranger and musical director.</p><p>Official Website</p><p>Coco’s Lunch website</p><img data-img="blogpic-libby.jpg" alt=""><hr><h2>Adam Richard</h2><p>Adam is an accomplished stand up comedian and has appeared regularly on The Glass House, Spicks and Specks and Rove Live.</p><p>After a stint as Triple J\'s Mister Bitch in 2002/2003, Adam is currently a member of the Fox FM breakfast team and has a weekly segment on Channel Ten\'s 9am With David and Kim. Adam and his staffy, Snoops, are currently part of the Melbourne team on Network Ten\'s new series, Celebrity Dog School.</p><p>Snoops is one lucky dog. Adam rescued him from a Melbourne RSPCA animal shelter and Snoops is now an officially adopted doggy.</p><p>Official website</p><img data-img="blogpic-adamrichard.jpg" alt=""><hr><h2>Logan Bold</h2><p>Logan is the producer of radio play Songs in the Blood - winner in the prestigious New York Festivals Radio Broadcasting Awards, achieving a Silver Medal in the category of Radio Feature/Human Relations.  One of only five Australian radio productions to achieve finalist status at the Festival, Songs in the Blood dramatises the true stories of a group of HIV positive and affected women, including mothers, sisters, partners and daughters of HIV positive people.</p><p>Logan is also co-host of Aqueerium, which continues to be the only locally produced GLBTIQ radio program in Adelaide. You can hear it on Radio Adelaide 101.5 FM or via the net at www.radio.adelaide.edu.au every Saturday morning from 11.00 until 12.00</p><p>Songs In The Blood Website</p><img data-img="blogpic-loganbold.jpg" alt=""><hr><h2>Watch the episode online</h2><hr>',
         lead: "In the third episode, Miz Ima Starr twirls the proverbial baton with radio producer Logan Bold. Nathan Little tosses the proverbial caber with the fabulous Adam Richard. And to start the show, Ima discovers there’s no proverb that can sum up the multitalented Libby O’Donovan.",
         thumb: "blogpic-libby-150x150.jpg",
         pic: "blogpic-libby.jpg",
@@ -160,12 +160,12 @@ window.addEventListener("DOMContentLoaded", () => {
       extras: {
         title: "Beauty and the Bear: Blooper Reel",
         body: "",
-        lead: "",
+        lead: "Watch 70 seconds of outtakes from Beauty &amp; The Bear.",
         cats: [],
       },
     },
     groups: {
-      home: ["468", "350", "2050", "807", "340", "1442", "1415", "2034"],
+      home: ["350", "2050", "468", "807", "340", "1442", "1415", "2034"],
       episodes: [
         "2286",
         "2299",
@@ -211,9 +211,8 @@ window.addEventListener("DOMContentLoaded", () => {
     ],
     intro:
       "Beauty &amp; The Bear is an interview-based TV series that showcases the work of high profile Australian Gay, Lesbian, Bisexual, Transgender, Intersex and Queer (GLBTIQ) artists across a dazzling range of art forms.",
-    copyright:
-      "© 2011 Beauty & The Bear",
-    recent: ["468", "350", "2286", "2299", "2306"],
+    copyright: "© 2011 Beauty & The Bear",
+    recent: ["350", "2050", "468", "2286", "2299"],
   };
   const assets = {
     "logo.png": "logo.png",
@@ -302,7 +301,6 @@ window.addEventListener("DOMContentLoaded", () => {
     link = (k, t) => '<a href="#' + k + '">' + (t || pages[k].title) + "</a>";
   for (const [key, name] of Object.entries({
     arrows: "arrows.png",
-    arrow: "rightarrow-icon.png",
     bullets: "bullets.png",
   }))
     document.body.style.setProperty("--" + key, "url(" + assets[name] + ")");
@@ -320,13 +318,8 @@ window.addEventListener("DOMContentLoaded", () => {
         "<div>" +
         link(k, t) +
         (k === "episodes"
-          ? "<span>" + groups.episodes.map((i) => link(i)).join("") + "</span>"
-          : k === "videos"
-            ? "<span>" +
-              ["350", "2050", "340"].map((i) => link(i)).join("") +
-              link("videos", "View all...") +
-              "</span>"
-            : "") +
+          ? "<span>" + link("episodes", "View all episodes") + groups.episodes.map((i) => link(i)).join("") + "</span>"
+          : "") +
         "</div>",
     )
     .join("");
@@ -511,7 +504,7 @@ window.addEventListener("DOMContentLoaded", () => {
           "<p>" +
           intro +
           " " +
-          link("about", "Read more.") +
+          link("about", "Read more") +
           "</p><hr>"
         : "<h3>Recent posts</h3>" +
           recent
@@ -572,8 +565,104 @@ window.addEventListener("DOMContentLoaded", () => {
         .join("") +
       '</div></div><div class="welcome">' +
       '<p class="intro">Beauty &amp; The Bear is Australia’s queer arts TV show, hosted by Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little.</p>' +
-      '<a class="watch" href="#episodes">Watch every episode online</a></div>'
+      '<a class="watch" href="#episodes">Watch every episode online<svg class="watch-arrow" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" fill="currentColor"/><path d="M5 10h7V6l6 6-6 6v-4H5z" fill="var(--action)"/></svg></a></div>'
     );
+  }
+
+  const artistLinks = {
+    "Miz Ima Starr": "https://linktr.ee/mizimastarr",
+    "The Blow Waves": "https://theblowwaves.bandcamp.com/",
+    "Glace Chase": "https://www.glacechase.com/",
+    "DJ Josh": "https://linktr.ee/djjoshadelaide",
+    "Libby O’Donovan": "https://www.libbyodonovan.com/",
+    "Adam Richard": "https://www.adamrichard.com.au/",
+    "Cocoʼs Lunch": "https://www.cocoslunch.com/",
+  };
+  const episodeTitles = [
+    "Episode 1 – The Blow Waves, Troy-Anthony Baylis, Glace Chase",
+    "Episode 2 – Selina Jenkins, Leigh Warren, DJ Josh",
+    "Episode 3 – Libby O’Donovan, Adam Richard, Logan Bold",
+    "Episode 4 – Susie Keynes, Justin J Bear, Jo Kerlogue",
+    "Episode 5 – Aaron Crocker, Sarah Ward, Brian North",
+    "Episode 6 – Adam Cook, Jason Sweeney, Julian Crotti",
+    "Episode 7 – Margie Fischer, Vonni, Sarah Ward",
+    "Episode 8 – Greatest Hits",
+  ];
+  const published = {
+    468: "15 February 2011",
+    350: "15 February 2011",
+    2050: "9 February 2011",
+    807: "26 August 2010",
+    340: "20 May 2010",
+    1442: "14 February 2010",
+    1415: "17 January 2010",
+    2034: "16 February 2009",
+  };
+  const labelFor = (k) =>
+    (episodeTitles[groups.episodes.indexOf(k)] || pages[k].title).replace(
+      "Troy-Anthony",
+      "Troy‑Anthony",
+    );
+  const attr = (value) =>
+    value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const textFor = (p) => {
+    const doc = document.createElement("template");
+    doc.innerHTML = p.body;
+    return (p.title + " " + p.lead + " " + doc.content.textContent)
+      .toLowerCase()
+      .replace(/[’ʼ]/g, "'");
+  };
+  function navigation(k) {
+    const i = groups.episodes.indexOf(k);
+    if (i < 0) return "";
+    return (
+      '<div class="episode-links" role="navigation" aria-label="Browse episodes">' +
+      (i > 0 ? link(groups.episodes[i - 1], "← Episode " + i) : "") +
+      link("episodes", "All episodes") +
+      (i < 7 ? link(groups.episodes[i + 1], "Episode " + (i + 2) + " →") : "") +
+      "</div>"
+    );
+  }
+  function stylePage(k) {
+    const synopsis = document.querySelector(".seen + p");
+    if (synopsis) {
+      synopsis.firstChild.textContent =
+        "Beauty & The Bear is an Australian queer arts series hosted by Miz Ima Starr and Nathan Little. It first aired on Channel 31 Adelaide in 2008. This archive brings together all eight episodes. ";
+    }
+
+    const section = groups.episodes.includes(k)
+      ? "episodes"
+      : groups.news.includes(k)
+        ? "news"
+        : groups.videos.includes(k) || k === "extras"
+          ? "videos"
+          : k === "older"
+            ? "home"
+            : k;
+    document.querySelectorAll("header nav>div>a").forEach((a, i) => {
+      const page = ["home", "news", "about", "episodes", "videos"][i];
+      if (section === page)
+        a.setAttribute("aria-current", page === k ? "page" : "true");
+      else a.removeAttribute("aria-current");
+    });
+    for (const h of document.querySelectorAll("article>h2")) {
+      const name = h.textContent,
+        url = Object.hasOwn(artistLinks, name) ? artistLinks[name] : null;
+      if (url && !h.querySelector("a")) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.textContent = name;
+        h.replaceChildren(a);
+      }
+      if (h.querySelector("a")) h.querySelector("a").classList.add("artist");
+    }
+    const form = $("#find");
+    if (form) {
+      form.setAttribute("role", "search");
+      const input = form.querySelector("input");
+      input.placeholder = "Search the archive";
+      if (k.startsWith("search=")) input.value = decodeURIComponent(k.slice(7));
+    }
   }
   function entry(k, home) {
     let p = Object.hasOwn(pages, k) ? pages[k] : null;
@@ -588,10 +677,23 @@ window.addEventListener("DOMContentLoaded", () => {
           k +
           '">Read more</a></div>'
       : '<div class="archive"><h2>' +
-          link(k) +
+          link(k, labelFor(k)) +
           "</h2><p>" +
           p.lead +
           "</p>" +
+          '<a class="learn" href="#' +
+          k +
+          '" aria-label="' +
+          (groups.news.includes(k) || k === "690"
+            ? "Read more"
+            : "Learn more") +
+          " about " +
+          attr(labelFor(k)) +
+          '">' +
+          (groups.news.includes(k) || k === "690"
+            ? "Read more"
+            : "Learn more") +
+          "</a>" +
           (p.pic ? link(k, image(p.pic, p.title)) : "") +
           "<hr></div>";
   }
@@ -759,14 +861,14 @@ window.addEventListener("DOMContentLoaded", () => {
           .map((i) => entry(i, true))
           .join("") +
         (k === "home"
-          ? link("older", "Older Entries")
-          : link("home", "Newer Entries"));
+          ? link("older", "Older stories")
+          : link("home", "Newer stories"));
     else if (k === "about" || k === "690")
       c = pages["690"].body.replace("<h2>About</h2>", "<h1>About</h1>");
     else if (p)
       c =
         "<h1>" +
-        p.title +
+        labelFor(k) +
         "</h1>" +
         (video[k]
           ? k === "2334"
@@ -774,18 +876,17 @@ window.addEventListener("DOMContentLoaded", () => {
             : '<a class="jump" href="#watch" onclick="event.preventDefault();document.getElementById(\'watch\').scrollIntoView()">Watch now ↓</a>'
           : "") +
         (p.date
-          ? "<small>on " +
-            p.date +
-            " in " +
-            p.cats.join(", ") +
-            " by beautyandthebear</small><br><br>"
+          ? '<small class="byline">From the archive · ' +
+            (published[k] || "14 February 2011") +
+            "</small>"
           : "") +
         p.body +
         (video[k]
           ? player(k)
           : ["340", "2050"].includes(k)
             ? link("2286", "Watch the full episode – Episode 1")
-            : "");
+            : "") +
+        navigation(k);
     else if (k.startsWith("search=")) {
       let q;
       try {
@@ -798,7 +899,7 @@ window.addEventListener("DOMContentLoaded", () => {
         (groups.videos
           .concat(groups.news, ["extras", "690"])
           .filter((i) =>
-            (pages[i].title + pages[i].body).toLowerCase().includes(q),
+            textFor(pages[i]).includes(q.trim().replace(/[’ʼ]/g, "'")),
           )
           .map((i) => entry(i, false))
           .join("") || "No results found.");
@@ -808,8 +909,13 @@ window.addEventListener("DOMContentLoaded", () => {
         k[0].toUpperCase() +
         k.slice(1) +
         "</h1>" +
+        (k === "episodes"
+          ? '<p class="guide">Miz Ima Starr and Nathan Little host eight episodes of Beauty &amp; The Bear, an Australian queer arts series first broadcast in Adelaide in 2008. Choose an episode to meet the guests and watch the show.</p>'
+          : k === "videos"
+            ? '<p class="guide">Watch the series preview, all eight episodes and the blooper reel. The Glace Chase interview and The Blow Waves performance are in Episode 1.</p>'
+            : '<p class="guide">Original announcements and festival stories from 2009 to 2011.</p>') +
         groups[k].map((i) => entry(i, false)).join("") +
-        (k === "videos" ? link("extras") : "");
+        (k === "videos" ? entry("extras", false) : "");
     else return (location.hash = "home");
     $("main").innerHTML =
       (home ? hero() : "") +
@@ -824,10 +930,12 @@ window.addEventListener("DOMContentLoaded", () => {
       .querySelectorAll("[data-img]")
       .forEach((e) => (e.src = assets[e.dataset.img]));
     improve(home, k);
+    stylePage(k);
     if ($("#find"))
       $("#find").onsubmit = (e) => {
         e.preventDefault();
-        location.hash = "search=" + encodeURIComponent($("#find input").value);
+        location.hash =
+          "search=" + encodeURIComponent($("#find input").value.trim());
       };
     document.querySelectorAll('a[href^="#"]').forEach((a) => {
       const key = a.hash.slice(1);
