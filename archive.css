@@ -1310,3 +1310,37 @@ footer .footlinks { gap: 4px 18px; }
   .preview-play span { left: 8px; bottom: 8px; padding: 0 11px; font-size: 14px; }
   .share-links { gap: 0 12px; }
 }
+
+header nav > div > a { padding: 10px clamp(8px, 1.45vw, 17px); }
+@media (min-width: 811px) {
+  nav div:has(span) > a { padding-right: 26px; }
+  nav div:has(span) > a::before {
+    content: ""; position: absolute; top: 12px; right: 12px;
+    width: 6px; height: 6px; border: solid currentColor;
+    border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  nav span { max-height: calc(100dvh - 90px); overflow-y: auto; }
+}
+@media (max-width: 810px) {
+  header nav > div { height: auto; }
+  header nav > div > a { min-height: 44px; padding-block: 14px 6px; }
+}
+@media (max-width: 500px) {
+  header nav { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; text-align: center; }
+  header nav > div > a { padding-inline: 3px; }
+}
+main .share-links { gap: 8px; align-items: center; }
+.share-links > span:first-child { margin-right: 4px; }
+main .share-links :is(a,button):not([hidden]) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 8px 12px; border: 1px solid currentColor; border-radius: 5px;
+  background: white; color: var(--link); font-size: 14px; text-decoration: none;
+}
+main .share-links :is(a,button):is(:hover,:focus-visible):not([hidden]) {
+  background: var(--action); color: white; border-color: var(--action);
+}
+.share-links [role=status] { flex-basis: 100%; }
+@media (max-width: 940px) {
+  main .share-links > span:first-child { flex-basis: 100%; }
+  main .share-links :is(a,button):not([hidden]) { flex: 1 0 42%; padding-inline: 5px; }
+}

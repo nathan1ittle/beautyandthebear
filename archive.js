@@ -350,24 +350,6 @@ window.addEventListener("DOMContentLoaded", () => {
     document.body.style.setProperty("--" + key, "url(" + assets[name] + ")");
   document.body.style.backgroundImage = "url(" + assets["pattern.jpg"] + ")";
 
-  $("nav").innerHTML = Object.entries({
-    home: "Home",
-    news: "News",
-    about: "About",
-    episodes: "Episodes",
-    videos: "Videos",
-  })
-    .map(
-      ([k, t]) =>
-        "<div>" +
-        link(k, t) +
-        (k === "episodes"
-          ? "<span>" + link("episodes", "View all episodes") + groups.episodes.map((i) => link(i)).join("") + "</span>"
-          : "") +
-        "</div>",
-    )
-    .join("");
-
   const descriptions = {
     "blogpic-aaron.jpg": "Aaron Crocker in dramatic black and red eye make-up",
     "blogpic-adamcook.jpg": "Adam Cook in a rehearsal room",
@@ -676,21 +658,6 @@ window.addEventListener("DOMContentLoaded", () => {
         "Beauty & The Bear is an Australian queer arts series hosted by Miz Ima Starr and Nathan Little. It first aired on Channel 31 Adelaide in 2008. This archive brings together all eight episodes. ";
     }
 
-    const section = groups.episodes.includes(k)
-      ? "episodes"
-      : groups.news.includes(k)
-        ? "news"
-        : groups.videos.includes(k) || k === "extras"
-          ? "videos"
-          : k === "older"
-            ? "home"
-            : k;
-    document.querySelectorAll("header nav>div>a").forEach((a, i) => {
-      const page = ["home", "news", "about", "episodes", "videos"][i];
-      if (section === page)
-        a.setAttribute("aria-current", page === k ? "page" : "true");
-      else a.removeAttribute("aria-current");
-    });
     for (const h of document.querySelectorAll("article>h2")) {
       const name = h.textContent,
         url = Object.hasOwn(artistLinks, name) ? artistLinks[name] : null;
@@ -894,6 +861,23 @@ window.addEventListener("DOMContentLoaded", () => {
   const episodeTime = $(".byline")?.textContent;
   const shareLinks = $(".share-links");
   const guestIndex = $(".guest-index");
+  const guestLink = $('nav a[href="episodes.html#guests"]');
+  function syncGuestMenu() {
+    if (!guestIndex || !guestIndex.isConnected) return;
+    const episodesLink = $('nav div > a[href="episodes.html"]');
+    if (location.hash === "#guests") {
+      guestIndex.open = true;
+      episodesLink.removeAttribute("aria-current");
+      guestLink.setAttribute("aria-current", "location");
+    } else {
+      guestLink.removeAttribute("aria-current");
+      episodesLink.setAttribute("aria-current", "page");
+    }
+  }
+  if (guestIndex) {
+    guestLink.addEventListener("click", () => { guestIndex.open = true; });
+    window.addEventListener("hashchange", syncGuestMenu);
+  }
   const previewBlock = $(".preview-block");
   const previewMarkup = previewBlock?.innerHTML;
   const canonical = $('link[rel="canonical"]').href;
@@ -1038,7 +1022,7 @@ window.addEventListener("DOMContentLoaded", () => {
       $("article").append(shareLinks);
       if (guestIndex) {
         $(".guide").after(guestIndex);
-        guestIndex.open = location.hash === "#guests";
+        syncGuestMenu();
       }
       if (previewBlock) {
         $(".excerpt").replaceWith(previewBlock);
