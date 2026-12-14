@@ -31,7 +31,7 @@ window.addEventListener("DOMContentLoaded", () => {
       },
       690: {
         title: "About",
-        body: '<h2>About</h2><p>Beauty and the Bear is an interview-based television series on Channel 31 Melbourne which showcases the work of high profile Australian Gay, Lesbian, Bisexual, Transgender, Intersex and Queer (GLBTIQ) artists producing outstanding work across a dazzling range of art forms.</p><p>The show first aired as part of the 2008 Adelaide Feast Festival on Channel 31 Adelaide and has since been broadcast on Television Sydney and Channel 31 Melbourne. In 2011 it will be broadcast on the Aurora Community Channel on Foxtel, Austar and Optus Digital Networks. It will also be available for streaming on YouTube.</p><p>Beauty And The Bear is completely written, shot, edited and hosted by drag-tastic cabaret starlet Miz Ima Starr (Australia’s Got Talent, Miz Ima Starr is Born Free) and Nathan Little (Green Room Award Nominee, The Bad Father). The sassy duo bring an eclectic knowledge of showbiz to Beauty and the Bear along with a dose of perverse humour.</p><hr><h2>Miz Ima Starr</h2><img data-img="blogpic-imastarr.jpg" alt=""><p>Miz Ima Starr is a singing, wisecracking cabaret phenomenon of stage and small screen and the comic creation of performer and filmmaker Charles Bracewell. She most recently stunned TV audiences with three memorable appearances Channel 7’s hit show ‘Australia’s Got Talent’, and is currently wrapping production on her debut album ‘Start the Crescendo!’ – the follow-up to her critically acclaimed ‘Pop Object’ EP.</p><p>This drag supernova has presented eight theatrical cabaret shows to audiences across New Zealand and Australia, starred in numerous short films and a feature film, and made over 20 singing &amp; comedy television appearances since her ‘birth’ in 1991.</p><p>In addition to her work on stage, Starr has appeared as chanteuse and wit on over 20 New Zealand and Australian TV shows, including The Drum, Good Morning New Zealand, Nightline, 2 Newsnight, AM Adelaide, A Bit After Ten, and Havoc. She was also chosen to be profiled by 60 Minutes New Zealand.</p><p>Miz Ima Starr collaborated with techno supremos Baitercell in 1999 to record and release Trippin\', a remake of the 90’s rock classic by New Zealand superband PUSHPUSH. The song hit number four on the alternative radio charts, was selected to be a part of the soundtrack for the hit Kiwi film I\'ll Make You Happy, and was released by the famous Flying Nun label on the official soundtrack album. In 2001, she released her first EP CD Pop Object, which was reviewed as “pure pop genius” by DNA Magazine.</p><p>“The girl’s got it, and it’s about time some television station executive with foresight realizes it giving Ima the broader exposure she craves and richly deserves.” - DB Magazine</p><p>Official site</p><p>Facebook Profile</p><p>MySpace Profile</p><hr><h2><a href=\'https://nathanlittle.com.au/\'>Nathan Little</a></h2><img data-img="blogpic-nathan.jpg" alt=""><p>Nathan Little was born in New Zealand with Samoan and Scottish heritage. His great great grandfather was poet Sir Thomas Bracken, writer of the New Zealand national anthem. His father dated Alby Mangel’s sister for a bit. In 2003 he received the South Australian GALA Youth Award for his work on groundbreaking film project I Can See Queerly Now. His short films have screened at festivals around the world and have featured in the Art Gallery of South Australia &amp; The South Australian Migration Museum.</p><p>In 2006 he established boutique production house Pixel Pro, specializing in video production, photography, graphic design and web design  for creative organisations in South Australia including Come Out: The Australian Festival For Young People and ASSITEJ International.</p><p>His electro-pop supergroup The Bad Father have performed at the Adelaide Feast Festival, Adelaide Fringe Festival and the Melbourne Fringe Festival.</p><p>Nathan was crowned Southern Hibearnation Cub 2007, as part of an international event for the bear community managed by VicBears. He will feature in the 2009 Colours Of The Rainbow Calendar by Evolution Publishing. He is half of crazy electro-pop duo The Bad Father.</p><p>“A healthy fan base with an equally unhealthy offbeat sense of humour...able to tap into taboos with some controversial mileage left. Controversial. Unapologetic.” - Triple J</p><p>The Bad Father Official Website</p><p>The Bad Father on Facebook</p><p>The Bad Father on Myspace</p><hr>',
+        body: '<h2>About</h2><p>Beauty &amp; The Bear is an Australian queer arts interview series hosted by Miz Ima Starr and Nathan Little. It first aired on Channel 31 Adelaide in 2008. The hosts met artists from across Australia, including familiar faces from Adelaide’s Feast Festival.</p><p>The series also screened on Television Sydney, Channel 31 Melbourne and Aurora Community Channel on Foxtel. <a href="episodes.html">Watch all eight episodes</a> or <a href="series-preview.html">start with the 35-second preview</a>.</p><h2>From the original website</h2><p>Beauty and the Bear is an interview-based television series on Channel 31 Melbourne which showcases the work of high profile Australian Gay, Lesbian, Bisexual, Transgender, Intersex and Queer (GLBTIQ) artists producing outstanding work across a dazzling range of art forms.</p><p>The show first aired as part of the 2008 Adelaide Feast Festival on Channel 31 Adelaide and has since been broadcast on Television Sydney and Channel 31 Melbourne. In 2011 it will be broadcast on the Aurora Community Channel on Foxtel, Austar and Optus Digital Networks. It will also be available for streaming on YouTube.</p><p>Beauty And The Bear is completely written, shot, edited and hosted by drag-tastic cabaret starlet Miz Ima Starr (Australia’s Got Talent, Miz Ima Starr is Born Free) and Nathan Little (Green Room Award Nominee, The Bad Father). The sassy duo bring an eclectic knowledge of showbiz to Beauty and the Bear along with a dose of perverse humour.</p><hr><h2>Miz Ima Starr</h2><img data-img="blogpic-imastarr.jpg" alt=""><p>Miz Ima Starr is a singing, wisecracking cabaret phenomenon of stage and small screen and the comic creation of performer and filmmaker Charles Bracewell. She most recently stunned TV audiences with three memorable appearances Channel 7’s hit show ‘Australia’s Got Talent’, and is currently wrapping production on her debut album ‘Start the Crescendo!’ – the follow-up to her critically acclaimed ‘Pop Object’ EP.</p><p>This drag supernova has presented eight theatrical cabaret shows to audiences across New Zealand and Australia, starred in numerous short films and a feature film, and made over 20 singing &amp; comedy television appearances since her ‘birth’ in 1991.</p><p>In addition to her work on stage, Starr has appeared as chanteuse and wit on over 20 New Zealand and Australian TV shows, including The Drum, Good Morning New Zealand, Nightline, 2 Newsnight, AM Adelaide, A Bit After Ten, and Havoc. She was also chosen to be profiled by 60 Minutes New Zealand.</p><p>Miz Ima Starr collaborated with techno supremos Baitercell in 1999 to record and release Trippin\', a remake of the 90’s rock classic by New Zealand superband PUSHPUSH. The song hit number four on the alternative radio charts, was selected to be a part of the soundtrack for the hit Kiwi film I\'ll Make You Happy, and was released by the famous Flying Nun label on the official soundtrack album. In 2001, she released her first EP CD Pop Object, which was reviewed as “pure pop genius” by DNA Magazine.</p><p>“The girl’s got it, and it’s about time some television station executive with foresight realizes it giving Ima the broader exposure she craves and richly deserves.” - DB Magazine</p><p>Official site</p><p>Facebook Profile</p><p>MySpace Profile</p><hr><h2><a href=\'https://nathanlittle.com.au/\'>Nathan Little</a></h2><img data-img="blogpic-nathan.jpg" alt=""><p>Nathan Little was born in New Zealand with Samoan and Scottish heritage. His great great grandfather was poet Sir Thomas Bracken, writer of the New Zealand national anthem. His father dated Alby Mangel’s sister for a bit. In 2003 he received the South Australian GALA Youth Award for his work on groundbreaking film project I Can See Queerly Now. His short films have screened at festivals around the world and have featured in the Art Gallery of South Australia &amp; The South Australian Migration Museum.</p><p>In 2006 he established boutique production house Pixel Pro, specialising in video production, photography, graphic design and web design for creative organisations in South Australia including Come Out: The Australian Festival For Young People and ASSITEJ International.</p><p>His electro-pop supergroup The Bad Father have performed at the Adelaide Feast Festival, Adelaide Fringe Festival and the Melbourne Fringe Festival.</p><p>Nathan was crowned Southern Hibearnation Cub 2007, as part of an international event for the bear community managed by VicBears. He will feature in the 2009 Colours Of The Rainbow Calendar by Evolution Publishing. He is half of crazy electro-pop duo The Bad Father.</p><p>“A healthy fan base with an equally unhealthy offbeat sense of humour...able to tap into taboos with some controversial mileage left. Controversial. Unapologetic.” - Triple J</p><p class="bio-links"><a href="https://nathanlittle.com.au/">nathanlittle.com.au</a><a href="https://www.instagram.com/nathan1ittle/">Instagram</a><a href="https://www.facebook.com/nathan1ittle/">Facebook</a></p><hr>',
         lead: "About",
         thumb: "",
         pic: "",
@@ -295,6 +295,50 @@ window.addEventListener("DOMContentLoaded", () => {
     videos: "videos.html",
     extras: "bloopers.html",
   };
+  const imageSizes = {
+    "blogpic-jokerlogue.jpg": [600, 200],
+    "blogpic-juliancrotti.jpg": [600, 200],
+    "blogpic-midsummacarnival-150x150.jpg": [150, 150],
+    "blogpic-blowwaves.jpg": [600, 200],
+    "featuredimage-blowwaves-150x150.jpg": [150, 150],
+    "blogpic-brendabaklava.jpg": [600, 200],
+    "blogpic-margiefischer.jpg": [600, 200], "portfolio-glacechase-150x150.jpg": [150, 150],
+    "blogpic-yanaalana.jpg": [600, 200],
+    "blogpic-adamcook.jpg": [600, 200],
+    "blogpic-fairday.jpg": [600, 200],
+    "blogpic-blowwaves-150x150.jpg": [150, 150],
+    "blogpic-midsummacarnival.jpg": [600, 200],
+    "blogpic-aaron-150x150.jpg": [150, 150],
+    "blogpic-haunted.jpg": [600, 200],
+    "blogpic-susiekeynes.jpg": [600, 200],
+    "featuredimage-blowwaves.jpg": [1000, 360],
+    "blogpic-vonni-150x150.jpg": [150, 150],
+    "blogpic-glace.jpg": [600, 200],
+    "blogpic-leighwarren.jpg": [600, 200],
+    "blogpic-batb.jpg": [600, 200],
+    "blogpic-vonni.jpg": [600, 200],
+    "blogpic-aaron.jpg": [600, 200],
+    "featuredimage-haunted.jpg": [1000, 360],
+    "blogpic-libby.jpg": [600, 200],
+    "featuredimage-vonni-150x150.jpg": [150, 150],
+    "blogpic-troy.jpg": [600, 200],
+    "blogpic-loganbold.jpg": [600, 200],
+    "blogpic-batb-150x150.jpg": [150, 150],
+    "blogpic-justinjbear.jpg": [600, 200],
+    "blogpic-libby-150x150.jpg": [150, 150],
+    "blogpic-leighwarren-150x150.jpg": [150, 150],
+    "blogpic-nathan.jpg": [600, 400],
+    "blogpic-djjosh.jpg": [600, 200],
+    "blogpic-adamcook-150x150.jpg": [150, 150], "batblogophoto.jpg": [1000, 360],
+    "blogpic-adamrichard-150x150.jpg": [150, 150],
+    "blogpic-selina.jpg": [600, 200],
+    "blogpic-adamrichard.jpg": [600, 200],
+    "featuredimage-libby.jpg": [1000, 360],
+    "featuredimage-haunted-150x150.jpg": [150, 150],
+    "blogpic-imastarr.jpg": [600, 400],
+    "blogpic-susiekeynes-150x150.jpg": [150, 150],
+    "blogpic-fairday-150x150.jpg": [150, 150],
+    "blogpic-jasonsweeney.jpg": [600, 200]};
   const $ = (q) => document.querySelector(q),
     image = (n, a = "") =>
       n ? '<img data-img="' + n + '" alt="' + a + '">' : "",
@@ -493,7 +537,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (k.startsWith("search=")) main.focus();
     document.querySelectorAll("article a[href]").forEach((a) => {
       if (a.textContent.trim() === "Watch on YouTube ↗")
-        a.setAttribute("aria-label", "Watch on YouTube – " + pages[k].title);
+        a.setAttribute("aria-label", "Watch on YouTube – " + pages[k].title.replaceAll("&amp;", "&"));
     });
   }
   function sidebar(home) {
@@ -605,12 +649,14 @@ window.addEventListener("DOMContentLoaded", () => {
     );
   const attr = (value) =>
     value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const normalise = (s) => s.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’ʼ]/g, "").replace(/[-‑–—]+/g, " ")
+    .replace(/&/g, " and ").replace(/\s+/g, " ").trim();
   const textFor = (p) => {
     const doc = document.createElement("template");
     doc.innerHTML = p.body;
-    return (p.title + " " + p.lead + " " + doc.content.textContent)
-      .toLowerCase()
-      .replace(/[’ʼ]/g, "'");
+    return normalise([p.title, p.lead, doc.content.textContent].join(" "));
   };
   function navigation(k) {
     const i = groups.episodes.indexOf(k);
@@ -690,7 +736,7 @@ window.addEventListener("DOMContentLoaded", () => {
             ? "Read more"
             : "Learn more") +
           " about " +
-          attr(labelFor(k)) +
+          attr(labelFor(k).replaceAll("&amp;", "&")) +
           '">' +
           (groups.news.includes(k) || k === "690"
             ? "Read more"
@@ -830,8 +876,8 @@ window.addEventListener("DOMContentLoaded", () => {
       (location.protocol === "file:"
         ? ""
         : '<iframe title="' +
-          pages[k].title +
-          '" src="https://www.youtube-nocookie.com/embed/' +
+          attr(labelFor(k)) +
+          '" loading="lazy" src="https://www.youtube-nocookie.com/embed/' +
           video[k] +
           "?rel=0" +
           (live
@@ -844,9 +890,59 @@ window.addEventListener("DOMContentLoaded", () => {
       '">Watch on YouTube ↗</a></div>'
     );
   }
+  // Retain the canonical page controls when the archive is redrawn after a search.
+  const episodeTime = $(".byline")?.textContent;
+  const shareLinks = $(".share-links");
+  const guestIndex = $(".guest-index");
+  const previewBlock = $(".preview-block");
+  const previewMarkup = previewBlock?.innerHTML;
+  const canonical = $('link[rel="canonical"]').href;
+  const shareTitle = document.title;
+  const copy = shareLinks.querySelector("[data-copy]");
+  const more = shareLinks.querySelector("[data-share]");
+  const feedback = shareLinks.querySelector('[role="status"]');
+  copy.hidden = false;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(canonical);
+      feedback.textContent = "Link copied";
+      setTimeout(() => { feedback.textContent = ""; }, 2600);
+    } catch {
+      window.prompt("Copy this link", canonical);
+    }
+  };
+  if (navigator.share) {
+    more.hidden = false;
+    more.onclick = async () => {
+      try { await navigator.share({ title: shareTitle, url: canonical }); }
+      catch (error) { if (error.name !== "AbortError") copy.click(); }
+    };
+  }
+  function enablePreview() {
+    const start = previewBlock.querySelector(".preview-play");
+    if (!start || location.protocol === "file:") return;
+    start.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if ($("#pause")?.dataset.action === "pause") $("#pause").click();
+      const frame = document.createElement("iframe");
+      frame.title = "Beauty & The Bear series preview";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + video["350"] +
+        "?autoplay=1&rel=0" + (live ? "&enablejsapi=1&origin=" + encodeURIComponent(location.origin) : "");
+      start.replaceWith(frame);
+      frame.focus({preventScroll: true});
+      if (live) trackPlayback(frame, "350", canonical);
+    };
+  }
   function render() {
     clearInterval(timer);
     stopVideo();
+    if (previewBlock?.isConnected && previewBlock.querySelector("iframe")) {
+      previewBlock.innerHTML = previewMarkup;
+    }
     stopVideo = () => {};
     let k = location.hash.startsWith("#search=")
         ? location.hash.slice(1)
@@ -900,7 +996,7 @@ window.addEventListener("DOMContentLoaded", () => {
         (groups.videos
           .concat(groups.news, ["extras", "690"])
           .filter((i) =>
-            textFor(pages[i]).includes(q.trim().replace(/[’ʼ]/g, "'")),
+            textFor(pages[i]).includes(normalise(q)),
           )
           .map((i) => entry(i, false))
           .join("") || "No results found.");
@@ -929,7 +1025,36 @@ window.addEventListener("DOMContentLoaded", () => {
       "</div>";
     document
       .querySelectorAll("[data-img]")
-      .forEach((e) => (e.src = assets[e.dataset.img]));
+      .forEach((e) => {
+        const file = e.dataset.img;
+        if (imageSizes[file] && e.closest("article")) {
+          [e.width, e.height] = imageSizes[file];
+          e.decoding = "async";
+          if (e.closest(".archive:not(:first-of-type)")) e.loading = "lazy";
+        }
+        e.src = assets[file];
+      });
+    if (!k.startsWith("search=")) {
+      $("article").append(shareLinks);
+      if (guestIndex) {
+        $(".guide").after(guestIndex);
+        guestIndex.open = location.hash === "#guests";
+      }
+      if (previewBlock) {
+        $(".excerpt").replaceWith(previewBlock);
+        enablePreview();
+      }
+      if (groups.episodes.includes(k)) {
+        const byline = $(".byline");
+        if (episodeTime) byline.textContent = episodeTime;
+      }
+      if (k === "about") {
+        for (const h of document.querySelectorAll("article > h2")) {
+          if (h.textContent === "Nathan Little") h.id = "nathan-little";
+          if (h.textContent === "Miz Ima Starr") h.id = "miz-ima-starr";
+        }
+      }
+    }
     improve(home, k);
     stylePage(k);
     if ($("#find"))
@@ -944,7 +1069,9 @@ window.addEventListener("DOMContentLoaded", () => {
       else if (Object.hasOwn(links, key)) a.href = links[key];
     });
     trackPage(k);
-    window.scrollTo(0, 0);
+    const anchor = document.getElementById(location.hash.slice(1));
+    if (anchor) anchor.scrollIntoView();
+    else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", (e) => {
     if (

@@ -1265,3 +1265,48 @@ footer .credit a:hover, footer .credit a:focus { color: white; }
 @media (max-width: 480px) {
   footer .site-by { display: block; margin: 0 auto 4px; }
 }
+
+/* Archive tools use the original type and action colours. */
+main .preview-block {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+main .preview-block h2 { margin: 0 0 12px; font-size: 24px; }
+.preview-play { display: block; position: relative; background: #191919; }
+.preview-play img { width: 100%; height: auto; margin: 0; }
+.preview-play span {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  position: absolute; left: 14px; bottom: 14px; padding: 0 15px;
+  border-radius: 4px; color: white; background: var(--action);
+  font: 700 15px/1.4 Quicksand, Arial, sans-serif;
+}
+.preview-play:is(:hover,:focus-visible) span { background: var(--action-hover); }
+.preview-block iframe { width: 100%; margin: 0; }
+main .preview-details, main .guest-index a, main .bio-links a,
+main .share-links a, main .share-links button {
+  color: var(--link); text-decoration: underline; text-underline-offset: 3px;
+  font: 700 15px/1.5 Quicksand, Arial, sans-serif; padding: 9px 0;
+}
+main .preview-details { display: inline-block; }
+.share-links, main article .bio-links {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px;
+}
+.share-links {
+  border-top: 1px solid #ddd; padding-top: 12px; margin-top: 24px;
+  font: 650 15px/1.5 Quicksand, Arial, sans-serif;
+}
+.share-links button { background: none; border: 0; cursor: pointer; }
+.share-links [role=status]:empty { display: none; }
+main .guest-index { margin: -10px 0 23px; border-bottom: 1px solid #ddd; }
+main .guest-index summary { color: var(--link); font-weight: 700; padding: 10px 0; cursor: pointer; }
+.guest-index ul { padding: 0; margin: 4px 0 18px; list-style: none; }
+.guest-index li { border-top: 1px solid #eee; padding: 4px 0; font-size: 16px; }
+main .guest-index a { display: inline-block; margin-left: 9px; }
+main .share-links :is(button,a):hover, main .guest-index a:hover,
+main .bio-links a:hover, main .preview-details:hover { color: #79043d; }
+footer .footlinks { gap: 4px 18px; }
+@media (max-width: 560px) {
+  .preview-play span { left: 8px; bottom: 8px; padding: 0 11px; font-size: 14px; }
+  .share-links { gap: 0 12px; }
+}
