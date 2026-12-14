@@ -381,3 +381,4 @@
         }
       }
     
+footer {color:#aaa} footer a {color:#eee;text-decoration:underline} footer summary {cursor:pointer} nav div:focus-within span {display:block}
