@@ -713,3 +713,191 @@ summary {
   font-size: 20px;
   margin: 0 0 15px;
 }
+
+h1,
+h2,
+h3,
+h4,
+.excerpt h2,
+.seen h2 {
+  font-weight: 650;
+}
+.welcome .intro {
+  font-weight: 450;
+}
+.seen .foxtel {
+  margin: 12px auto 0;
+  height: 44px;
+}
+.seen p {
+  margin: 6px 0 18px;
+  color: #444;
+  font-size: 14px;
+  font-weight: 550;
+}
+.seen .adelaide {
+  width: 115px;
+  padding: 9px 12px;
+  background: #111213;
+  border-radius: 4px;
+}
+#slider #pause {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0;
+}
+#slider #pause::before {
+  content: "";
+  width: 5px;
+  height: 14px;
+  border-left: 4px solid white;
+  border-right: 4px solid white;
+}
+#slider #pause[data-action="play"]::before {
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-right: none;
+  border-left: 12px solid white;
+  margin-left: 3px;
+}
+footer {
+  padding: 20px 24px;
+  color: #bbb;
+  text-align: center;
+  text-transform: none;
+  line-height: 1.6;
+}
+footer a,
+footer summary {
+  color: #eee;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font:
+    600 14px/1.5 Quicksand,
+    Arial,
+    sans-serif;
+}
+footer .footlinks {
+  display: flex;
+  gap: 22px;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+footer details {
+  max-width: 440px;
+}
+footer summary {
+  padding: 4px 0;
+}
+footer .credit {
+  font-size: 13px;
+  margin: 9px auto 0;
+  color: #ccc;
+}
+/* Keep the original column widths and visual hierarchy. */
+body {
+  font-weight: 500;
+  line-height: 1.62;
+  color: #484848;
+}
+h1,
+h2,
+h3,
+h4,
+.excerpt h2 {
+  text-wrap: balance;
+  letter-spacing: -0.018em;
+  line-height: 1.24;
+}
+article h1,
+article h2 {
+  margin-bottom: 16px;
+}
+article p {
+  text-wrap: pretty;
+}
+.excerpt h2 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+.excerpt p {
+  margin: 0 0 10px;
+}
+.excerpt {
+  margin-bottom: 28px;
+}
+.excerpt img {
+  margin: 0 26px 14px 0;
+}
+.welcome .intro {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+.watch {
+  font-weight: 650;
+  letter-spacing: 0.005em;
+}
+.seen h2 {
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.seen p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.seen {
+  margin-bottom: 26px;
+}
+aside h2 {
+  font-size: 20px;
+}
+aside .recent {
+  font-size: 14px;
+  line-height: 1.45;
+}
+small {
+  font-weight: 500;
+}
+footer .credit {
+  line-height: 1.5;
+  text-wrap: balance;
+}
+@media (max-width: 810px) {
+  .excerpt h2 {
+    font-size: 20px;
+    line-height: 1.28;
+    text-wrap: pretty;
+  }
+  .excerpt img {
+    margin: 0 16px 12px 0;
+  }
+  .excerpt {
+    margin-bottom: 24px;
+  }
+  .welcome .intro {
+    font-size: clamp(19px, 5.6vw, 22px);
+  }
+  article h1 {
+    font-size: 26px;
+  }
+  article h2 {
+    font-size: 22px;
+  }
+  nav {
+    row-gap: 2px;
+  }
+  .seen {
+    margin-top: 8px;
+  }
+  footer {
+    padding: 18px 16px;
+  }
+}
+footer .credit a {font:inherit;color:inherit}
