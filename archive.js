@@ -448,7 +448,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   function decorateActions() {
     document.querySelectorAll("a.artist, .footlinks a[href^='https:'], .site-by a, .bio-links a[href^='https:']").forEach(a => addIcon(a, "external"));
-    main.querySelectorAll(".watch, a.learn, a.more, a.jump, .player a, article > a:not(.interview-photo), .episode-links a, aside p a[href='about.html']").forEach((a) => {
+    main.querySelectorAll(".watch, a.learn, a.more, a.jump, .player a:not(.vonni-cover), article > a:not(.interview-photo), .episode-links a, aside p a[href='about.html']").forEach((a) => {
       const direction = a.dataset.direction ||
         (a.getAttribute("href") === "#watch" ? "down" :
           a.hostname && a.hostname !== location.hostname ? "external" :
@@ -843,7 +843,11 @@ window.addEventListener("DOMContentLoaded", () => {
         ? "Search"
         : document.querySelector('meta[property="og:title"]').content;
     document.title = route === "search" ? "Search | Beauty & The Bear" : title;
-    if (!live) return;
+    if (!live) {
+      const frame = document.querySelector("#watch iframe");
+      if (key === "2334" && frame) trackPlayback(frame, key, "");
+      return;
+    }
     const url =
       route === "search"
         ? location.origin + "/search"
@@ -894,6 +898,7 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     }
     function onStateChange({ target, data }) {
+      if (!live) return;
       clearInterval(interval);
       if (!frame.isConnected) return;
       if (data === YT.PlayerState.PLAYING) {
@@ -913,7 +918,15 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     const player = new YT.Player(frame, { events: {
       onStateChange,
-      onReady: e => readyPlayers.set(frame, e.target)
+      onReady: e => readyPlayers.set(frame, e.target),
+      onError() {
+        if (key !== "2334" || !frame.isConnected) return;
+        const cover = frame.parentElement.querySelector(".vonni-cover");
+        if (!cover) return;
+        frame.hidden = true;
+        cover.hidden = false;
+        cover.parentElement.querySelector("a:not(.vonni-cover)").hidden = true;
+      }
     } });
     stopVideo = () => {
       clearInterval(interval);
@@ -931,12 +944,6 @@ window.addEventListener("DOMContentLoaded", () => {
   });
   function player(k) {
     let url = "https://www.youtube.com/watch?v=" + video[k];
-    if (k === "2334")
-      return (
-        '<div class="player" id="watch"><p>YouTube requires you to sign in and confirm your age to watch Episode 7.</p><a href="' +
-        url +
-        '">Watch Episode 7 on YouTube</a></div>'
-      );
     return (
       '<div class="player" id="watch">' +
       (location.protocol === "file:"
@@ -946,11 +953,17 @@ window.addEventListener("DOMContentLoaded", () => {
           '" loading="lazy" src="https://www.youtube-nocookie.com/embed/' +
           video[k] +
           "?rel=0" +
-          (live
+          (live || k === "2334"
             ? "&amp;enablejsapi=1&amp;origin=" +
               encodeURIComponent(location.origin)
             : "") +
           '" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>') +
+      (k === "2334"
+        ? '<a class="vonni-cover" href="' + url + '"' +
+          (location.protocol === "file:" ? "" : " hidden") +
+          '><img src="' + assets["blogpic-vonni.jpg"] + '" alt=""><span aria-hidden="true"></span><strong>Watch Episode 7 on YouTube</strong></a>' +
+          '<p><strong>18+</strong> Sign in to YouTube to confirm your age and watch this episode.</p>'
+        : "") +
       '<a href="' +
       url +
       '">Watch on YouTube</a></div>'
@@ -1079,7 +1092,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const frame = watch.querySelector("iframe");
     const links = [...chapters.querySelectorAll("a[data-start]")];
     const direct = watch.querySelector("a");
-    if (frame) {
+    if (frame && k !== "2334") {
       for (const link of links) {
         link.dataset.youtube ||= link.href;
         link.href = location.pathname + "#" + link.dataset.chapter;
@@ -1120,7 +1133,8 @@ window.addEventListener("DOMContentLoaded", () => {
         heading.append(" ", artist);
       }
     }
-    if (!frame) return;
+    // Keep age confirmation and direct chapter playback on YouTube.
+    if (!frame || k === "2334") return;
     const base = new URL(frame.src);
     function playAt(link) {
       const start = Number(link.dataset.start);
@@ -1198,9 +1212,7 @@ window.addEventListener("DOMContentLoaded", () => {
         labelFor(k) +
         "</h1>" +
         (video[k]
-          ? k === "2334"
-            ? '<a class="jump" href="https://www.youtube.com/watch?v=JUmloeMkMU4">Watch on YouTube (age confirmation required)</a>'
-            : '<a class="jump" href="#watch" onclick="event.preventDefault();document.getElementById(\'watch\').scrollIntoView()">Watch now</a>'
+          ? '<a class="jump" href="#watch" onclick="event.preventDefault();document.getElementById(\'watch\').scrollIntoView()">Watch now</a>'
           : "") +
         (published[k] ? storyDate(k, "byline") : p.date
           ? '<small class="byline">' +

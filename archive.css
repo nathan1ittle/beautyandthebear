@@ -1503,3 +1503,17 @@ main article > a.interview-photo {
 }
 main .interview-photo img { display: block; width: 100%; height: auto; margin: 0; float: none; }
 main .interview-photo:hover img { outline: 2px solid var(--link); outline-offset: 2px; }
+
+main article .player a.vonni-cover {
+  display: grid; position: relative; place-items: center; width: 100%;
+  aspect-ratio: 16/9; padding: 0; margin: 12px 0; overflow: hidden;
+  border: 0; border-radius: 0; background: #151015; box-shadow: none;
+}
+main article .player a.vonni-cover[hidden] { display: none; }
+.vonni-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; margin: 0; }
+.vonni-cover::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 50%, #000d); }
+.vonni-cover::after { content: ""; z-index: 1; width: 68px; height: 48px; border-radius: 12px; background: #df0024; }
+.vonni-cover:hover::after { background: #b60022; }
+.vonni-cover span { position: absolute; z-index: 2; border: 11px solid transparent; border-right: 0; border-left: 18px solid white; transform: translateX(2px); }
+.vonni-cover strong { position: absolute; z-index: 2; left: 16px; bottom: 12px; color: white; font-size: 16px; text-shadow: 0 1px 4px black; }
+main article .player [hidden] { display: none !important; }
