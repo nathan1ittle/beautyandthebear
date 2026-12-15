@@ -1079,6 +1079,12 @@ window.addEventListener("DOMContentLoaded", () => {
     const frame = watch.querySelector("iframe");
     const links = [...chapters.querySelectorAll("a[data-start]")];
     const direct = watch.querySelector("a");
+    if (frame) {
+      for (const link of links) {
+        link.dataset.youtube ||= link.href;
+        link.href = location.pathname + "#" + link.dataset.chapter;
+      }
+    }
     const article = watch.closest("article");
     const headings = [...article.querySelectorAll(":scope > h2")];
     const watchTitle = headings.find(h => /^Watch (the|this) episode online/.test(h.textContent));
@@ -1129,7 +1135,7 @@ window.addEventListener("DOMContentLoaded", () => {
         frame.loading = "eager";
         frame.src = src.href;
       }
-      direct.href = link.href;
+      direct.href = link.dataset.youtube;
       for (const row of links) {
         if (row === link) row.setAttribute("aria-current", "location");
         else row.removeAttribute("aria-current");
@@ -1142,21 +1148,23 @@ window.addEventListener("DOMContentLoaded", () => {
       if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       e.preventDefault();
       const link = links.find(row => row.dataset.start === a.dataset.start);
+      history.replaceState(history.state, "", link.href);
       playAt(link);
-      const url = new URL(location.href);
-      url.searchParams.set("t", link.dataset.start);
-      url.hash = "watch";
-      history.replaceState(history.state, "", url);
     });
+    // Existing bookmarks using seconds still open the same interview.
     const offset = new URLSearchParams(location.search).get("t");
-    const start = links.find(a => a.dataset.start === offset);
-    if (start) playAt(start);
+    const start = links.find(a => a.hash === location.hash) ||
+      links.find(a => a.dataset.start === offset);
+    if (start) {
+      if (offset !== null) history.replaceState(history.state, "", start.href);
+      playAt(start);
+    }
   }
 
   if (guestIndex && location.protocol !== "file:") {
     for (const a of guestIndex.querySelectorAll("a[data-episode]")) {
-      const { episode, start } = a.dataset;
-      if (episode !== "7") a.href = "episode-" + episode + ".html?t=" + start + "#watch";
+      const { episode, chapter } = a.dataset;
+      if (episode !== "7") a.href = "episode-" + episode + ".html#" + chapter;
     }
   }
   function render() {
@@ -1293,7 +1301,8 @@ window.addEventListener("DOMContentLoaded", () => {
     decorateActions();
     updateTopButton();
     trackPage(k);
-    const anchor = document.getElementById(location.hash.slice(1));
+    const anchor = document.getElementById(location.hash.slice(1)) ||
+      document.querySelector(".chapters a[aria-current]")?.closest("article")?.querySelector("#watch");
     if (anchor) anchor.scrollIntoView();
     else window.scrollTo(0, 0);
   }
@@ -1301,8 +1310,12 @@ window.addEventListener("DOMContentLoaded", () => {
     if (
       location.hash.startsWith("#search=") ||
       new URL(e.oldURL).hash.startsWith("#search=")
-    )
+    ) {
       render();
+    } else {
+      const link = [...document.querySelectorAll(".chapters a[data-chapter]")].find(a => a.hash === location.hash && a.hash);
+      if (link) link.click();
+    }
   });
   window.show = show;
   window.advanceSlide = (delta) => show(current + delta);
