@@ -677,7 +677,7 @@ window.addEventListener("DOMContentLoaded", () => {
         )
         .join("") +
       '</div></div><div class="welcome">' +
-      '<p class="intro"><strong>Australian queer arts on screen.</strong> Join Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little as they interview artists from across Australia.</p>' +
+      '<p class="intro"><strong>A time capsule of Australian queer arts from 2008.</strong> Join Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little as they interview artists from across Australia.</p>' +
       '<a class="watch" href="#episodes">Watch every episode online</a></div>'
     );
   }
