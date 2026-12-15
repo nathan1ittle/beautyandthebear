@@ -448,7 +448,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   function decorateActions() {
     document.querySelectorAll("a.artist, .footlinks a[href^='https:'], .site-by a, .bio-links a[href^='https:']").forEach(a => addIcon(a, "external"));
-    main.querySelectorAll(".watch, a.learn, a.more, a.jump, .player a, article > a, .episode-links a, aside p a[href='about.html']").forEach((a) => {
+    main.querySelectorAll(".watch, a.learn, a.more, a.jump, .player a, article > a:not(.interview-photo), .episode-links a, aside p a[href='about.html']").forEach((a) => {
       const direction = a.dataset.direction ||
         (a.getAttribute("href") === "#watch" ? "down" :
           a.hostname && a.hostname !== location.hostname ? "external" :
@@ -911,7 +911,10 @@ window.addEventListener("DOMContentLoaded", () => {
         thresholds.clear();
       }
     }
-    const player = new YT.Player(frame, { events: { onStateChange } });
+    const player = new YT.Player(frame, { events: {
+      onStateChange,
+      onReady: e => readyPlayers.set(frame, e.target)
+    } });
     stopVideo = () => {
       clearInterval(interval);
       player.destroy();
@@ -920,7 +923,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="https://www.youtube.com/"]');
-    if (live && a)
+    if (live && a && !e.defaultPrevented)
       gtag("event", "youtube_click", {
         link_url: a.href,
         page_location: lastPage,
@@ -947,7 +950,7 @@ window.addEventListener("DOMContentLoaded", () => {
             ? "&amp;enablejsapi=1&amp;origin=" +
               encodeURIComponent(location.origin)
             : "") +
-          '" allowfullscreen allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>') +
+          '" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>') +
       '<a href="' +
       url +
       '">Watch on YouTube</a></div>'
@@ -1065,6 +1068,96 @@ window.addEventListener("DOMContentLoaded", () => {
       "?rel=0" + (live ? "&enablejsapi=1&origin=" + encodeURIComponent(location.origin) : "");
     previewBlock.append(frame);
     if (live) trackPlayback(frame, "350", canonical);
+  }
+  // Preserve each page's chapter list across searches and redraws.
+  const chapterList = document.querySelector(".chapters");
+  const readyPlayers = new WeakMap();
+  function enableChapters(k) {
+    const watch = document.getElementById("watch");
+    const chapters = chapterList;
+    if (!watch || !chapters || !groups.episodes.includes(k)) return;
+    const frame = watch.querySelector("iframe");
+    const links = [...chapters.querySelectorAll("a[data-start]")];
+    const direct = watch.querySelector("a");
+    const article = watch.closest("article");
+    const headings = [...article.querySelectorAll(":scope > h2")];
+    const watchTitle = headings.find(h => /^Watch (the|this) episode online/.test(h.textContent));
+    if (watchTitle) {
+      if (watchTitle.nextElementSibling?.matches("hr")) watchTitle.nextElementSibling.remove();
+      if (watchTitle.previousElementSibling?.matches("hr")) watchTitle.previousElementSibling.remove();
+      watchTitle.remove();
+    }
+    const divider = article.querySelector(":scope > hr");
+    if (divider) divider.before(watch);
+    watch.after(chapters);
+    for (const heading of headings) {
+      const name = heading.textContent.trim();
+      const link = links.find(a => a.lastElementChild.textContent.toLowerCase() === name.toLowerCase() + " interview");
+      if (!link) continue;
+      const artist = heading.querySelector("a.artist");
+      const guest = link.cloneNode(false);
+      guest.textContent = name;
+      guest.className = "interview";
+      guest.setAttribute("aria-label", "Watch " + name + " interview at " + link.firstElementChild.textContent);
+      heading.replaceChildren(guest);
+      const photo = heading.nextElementSibling;
+      if (photo?.matches("img")) {
+        const photoLink = guest.cloneNode(false);
+        photoLink.className = "interview-photo";
+        photoLink.tabIndex = -1; // The visible name is the equivalent keyboard link.
+        photo.replaceWith(photoLink);
+        photoLink.append(photo);
+      }
+      if (artist) {
+        artist.textContent = "Artist website";
+        artist.setAttribute("aria-label", name + " – artist website");
+        heading.append(" ", artist);
+      }
+    }
+    if (!frame) return;
+    const base = new URL(frame.src);
+    function playAt(link) {
+      const start = Number(link.dataset.start);
+      const player = readyPlayers.get(frame);
+      if (player) {
+        player.seekTo(start, true);
+        player.playVideo();
+      } else {
+        const src = new URL(base);
+        src.searchParams.set("start", start);
+        src.searchParams.set("autoplay", "1");
+        frame.loading = "eager";
+        frame.src = src.href;
+      }
+      direct.href = link.href;
+      for (const row of links) {
+        if (row === link) row.setAttribute("aria-current", "location");
+        else row.removeAttribute("aria-current");
+      }
+      watch.focus({preventScroll:true});
+      watch.scrollIntoView({block:"start"});
+    }
+    article.addEventListener("click", e => {
+      const a = e.target.closest("a[data-start]");
+      if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      const link = links.find(row => row.dataset.start === a.dataset.start);
+      playAt(link);
+      const url = new URL(location.href);
+      url.searchParams.set("t", link.dataset.start);
+      url.hash = "watch";
+      history.replaceState(history.state, "", url);
+    });
+    const offset = new URLSearchParams(location.search).get("t");
+    const start = links.find(a => a.dataset.start === offset);
+    if (start) playAt(start);
+  }
+
+  if (guestIndex && location.protocol !== "file:") {
+    for (const a of guestIndex.querySelectorAll("a[data-episode]")) {
+      const { episode, start } = a.dataset;
+      if (episode !== "7") a.href = "episode-" + episode + ".html?t=" + start + "#watch";
+    }
   }
   function render() {
     toggleOptions(false);
@@ -1185,6 +1278,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     improve(home, k);
     stylePage(k);
+    enableChapters(k);
     if ($("#find"))
       $("#find").onsubmit = (e) => {
         e.preventDefault();

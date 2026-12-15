@@ -1474,3 +1474,32 @@ main .guest-index a {
 .story-heading { align-self: center; }
 .archive h2:has(+ .story-date) { margin-bottom: 0; }
 .archive .story-date { margin-bottom: 12px; }
+
+/* Interview and performance chapters */
+#watch { scroll-margin-top: 16px; }
+main .chapters { margin: 22px 0 26px; }
+main .chapters h2 { margin: 0 0 10px; font-size: 22px; }
+main .chapters ol { list-style: none; padding: 0; margin: 0; }
+main .chapters li { border-bottom: 1px solid #e7e2e5; margin: 0; padding: 0; }
+main .chapters a {
+  display: flex; align-items: center; gap: 14px; min-height: 44px;
+  font-size: 16px; line-height: 1.4; font-weight: 700; text-decoration: none;
+  padding: 6px 4px; color: var(--link);
+}
+main .chapters time { font-variant-numeric: tabular-nums; color: #525252; font-size: 14px; min-width: 46px; }
+main .chapters a:is(:hover,:focus-visible) span { text-decoration: underline; text-underline-offset: 3px; }
+main .chapters a[aria-current] { background: #fff0f6; box-shadow: inset 3px 0 var(--link); padding-left: 10px; }
+main article h2 .interview { color: var(--link); }
+.interview::before { content: ""; display: inline-block; border: .29em solid transparent; border-right: 0; border-left: .45em solid currentColor; margin-right: .35em; }
+main article h2 .interview + a.artist { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; margin-left: 6px; }
+main .guest-index li { position: relative; }
+main .guest-index strong a { margin: 0; min-height: 0; font-size: inherit; line-height: inherit; text-decoration: none; }
+main .guest-index strong a::after { content: ""; position: absolute; inset: 0; }
+main .guest-index div > a { position: relative; z-index: 1; }
+main .guest-index strong a:hover { text-decoration: underline; }
+main article > a.interview-photo {
+  display: block; width: 100%; max-width: 600px; margin: 16px 0;
+  padding: 0; background: none; border: 0; box-shadow: none;
+}
+main .interview-photo img { display: block; width: 100%; height: auto; margin: 0; float: none; }
+main .interview-photo:hover img { outline: 2px solid var(--link); outline-offset: 2px; }
