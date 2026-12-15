@@ -627,7 +627,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 i +
                 '">' +
                 image(pages[i].thumb) +
-                pages[i].title +
+                "<span>" + pages[i].title + storyDate(i) + "</span>" +
                 "</a>",
             )
             .join("")) +
@@ -764,14 +764,21 @@ window.addEventListener("DOMContentLoaded", () => {
       if (k.startsWith("search=")) input.value = decodeURIComponent(k.slice(7));
     }
   }
+  function storyDate(k, cls = "story-date") {
+    if (!Object.hasOwn(published, k)) return "";
+    const [day, month, year] = published[k].split(" ");
+    const mm = "January February March April May June July August September October November December".split(" ").indexOf(month) + 1;
+    const date = [year, String(mm).padStart(2, "0"), day.padStart(2, "0")].join("-");
+    return '<time class="' + cls + '" datetime="' + date + '">' + published[k] + '</time>';
+  }
   function entry(k, home) {
     let p = Object.hasOwn(pages, k) ? pages[k] : null;
     return home
       ? '<div class="excerpt">' +
           link(k, image(p.thumb, p.title)) +
-          "<h1>" +
+          '<div class="story-heading"><h1>' +
           link(k) +
-          "</h1><p>" +
+          "</h1>" + storyDate(k) + "</div><p>" +
           p.lead +
           '</p><a class="more" href="#' +
           k +
@@ -780,7 +787,7 @@ window.addEventListener("DOMContentLoaded", () => {
           (p.pic ? link(k, image(p.pic, p.title)) : "") +
           "<h2>" +
           link(k, labelFor(k)) +
-          "</h2><p>" +
+          "</h2>" + storyDate(k) + "<p>" +
           p.lead +
           "</p>" +
           '<a class="learn" href="#' +
@@ -1094,7 +1101,7 @@ window.addEventListener("DOMContentLoaded", () => {
             ? '<a class="jump" href="https://www.youtube.com/watch?v=JUmloeMkMU4">Watch on YouTube (age confirmation required)</a>'
             : '<a class="jump" href="#watch" onclick="event.preventDefault();document.getElementById(\'watch\').scrollIntoView()">Watch now</a>'
           : "") +
-        (p.date
+        (published[k] ? storyDate(k, "byline") : p.date
           ? '<small class="byline">' +
             (published[k] || "14 February 2011") +
             "</small>"
