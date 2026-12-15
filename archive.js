@@ -1,5 +1,5 @@
 window.addEventListener("DOMContentLoaded", () => {
-  const { pages, groups, video, slides, intro, copyright, recent } = {
+  const { pages, groups, video, slides, intro, copyright } = {
     pages: {
       340: {
         title: "Glace Chase's Interview",
@@ -31,7 +31,7 @@ window.addEventListener("DOMContentLoaded", () => {
       },
       690: {
         title: "About",
-        body: '<h2>About</h2><p>Beauty &amp; The Bear is an Australian queer arts interview series hosted by Miz Ima Starr and Nathan Little. It first aired on Channel 31 Adelaide in 2008. The hosts met artists from across Australia, including familiar faces from Adelaide’s Feast Festival.</p><p>The series also screened on Television Sydney, Channel 31 Melbourne and Aurora Community Channel on Foxtel. <a href="episodes.html">Watch all eight episodes</a> or <a href="series-preview.html">start with the 35-second preview</a>.</p><h2>From the original website</h2><p>Beauty and the Bear is an interview-based television series on Channel 31 Melbourne which showcases the work of high profile Australian Gay, Lesbian, Bisexual, Transgender, Intersex and Queer (GLBTIQ) artists producing outstanding work across a dazzling range of art forms.</p><p>The show first aired as part of the 2008 Adelaide Feast Festival on Channel 31 Adelaide and has since been broadcast on Television Sydney and Channel 31 Melbourne. In 2011 it will be broadcast on the Aurora Community Channel on Foxtel, Austar and Optus Digital Networks. It will also be available for streaming on YouTube.</p><p>Beauty And The Bear is completely written, shot, edited and hosted by drag-tastic cabaret starlet Miz Ima Starr (Australia’s Got Talent, Miz Ima Starr is Born Free) and Nathan Little (Green Room Award Nominee, The Bad Father). The sassy duo bring an eclectic knowledge of showbiz to Beauty and the Bear along with a dose of perverse humour.</p><hr><h2>Miz Ima Starr</h2><img data-img="blogpic-imastarr.jpg" alt=""><p>Miz Ima Starr is a singing, wisecracking cabaret phenomenon of stage and small screen and the comic creation of performer and filmmaker Charles Bracewell. She most recently stunned TV audiences with three memorable appearances Channel 7’s hit show ‘Australia’s Got Talent’, and is currently wrapping production on her debut album ‘Start the Crescendo!’ – the follow-up to her critically acclaimed ‘Pop Object’ EP.</p><p>This drag supernova has presented eight theatrical cabaret shows to audiences across New Zealand and Australia, starred in numerous short films and a feature film, and made over 20 singing &amp; comedy television appearances since her ‘birth’ in 1991.</p><p>In addition to her work on stage, Starr has appeared as chanteuse and wit on over 20 New Zealand and Australian TV shows, including The Drum, Good Morning New Zealand, Nightline, 2 Newsnight, AM Adelaide, A Bit After Ten, and Havoc. She was also chosen to be profiled by 60 Minutes New Zealand.</p><p>Miz Ima Starr collaborated with techno supremos Baitercell in 1999 to record and release Trippin\', a remake of the 90’s rock classic by New Zealand superband PUSHPUSH. The song hit number four on the alternative radio charts, was selected to be a part of the soundtrack for the hit Kiwi film I\'ll Make You Happy, and was released by the famous Flying Nun label on the official soundtrack album. In 2001, she released her first EP CD Pop Object, which was reviewed as “pure pop genius” by DNA Magazine.</p><p>“The girl’s got it, and it’s about time some television station executive with foresight realizes it giving Ima the broader exposure she craves and richly deserves.” - DB Magazine</p><p>Official site</p><p>Facebook Profile</p><p>MySpace Profile</p><hr><h2><a href=\'https://nathanlittle.com.au/\'>Nathan Little</a></h2><img data-img="blogpic-nathan.jpg" alt=""><p>Nathan Little was born in New Zealand with Samoan and Scottish heritage. His great great grandfather was poet Sir Thomas Bracken, writer of the New Zealand national anthem. His father dated Alby Mangel’s sister for a bit. In 2003 he received the South Australian GALA Youth Award for his work on groundbreaking film project I Can See Queerly Now. His short films have screened at festivals around the world and have featured in the Art Gallery of South Australia &amp; The South Australian Migration Museum.</p><p>In 2006 he established boutique production house Pixel Pro, specialising in video production, photography, graphic design and web design for creative organisations in South Australia including Come Out: The Australian Festival For Young People and ASSITEJ International.</p><p>His electro-pop supergroup The Bad Father have performed at the Adelaide Feast Festival, Adelaide Fringe Festival and the Melbourne Fringe Festival.</p><p>Nathan was crowned Southern Hibearnation Cub 2007, as part of an international event for the bear community managed by VicBears. He will feature in the 2009 Colours Of The Rainbow Calendar by Evolution Publishing. He is half of crazy electro-pop duo The Bad Father.</p><p>“A healthy fan base with an equally unhealthy offbeat sense of humour...able to tap into taboos with some controversial mileage left. Controversial. Unapologetic.” - Triple J</p><p class="bio-links"><a href="https://nathanlittle.com.au/">nathanlittle.com.au</a><a href="https://www.instagram.com/nathan1ittle/">Instagram</a><a href="https://www.facebook.com/nathan1ittle/">Facebook</a></p><hr>',
+        body: '<h2>About</h2><p>Beauty &amp; The Bear is an Australian queer arts interview series hosted by Miz Ima Starr and Nathan Little. The hosts met artists from across Australia, including familiar faces from Adelaide’s Feast Festival.</p><p>The series premiered on Channel 31 Adelaide during the 2008 Feast Festival and later screened on Television Sydney, Channel 31 Melbourne and Aurora Community Channel on Foxtel. <a href="episodes.html">Watch all eight episodes</a> or <a href="series-preview.html">start with the 35-second preview</a>.</p><p>Beauty &amp; The Bear was written, shot, edited and hosted by drag-tastic cabaret starlet Miz Ima Starr (Australia’s Got Talent, Miz Ima Starr is Born Free) and Nathan Little (Green Room Award Nominee, The Bad Father). The sassy duo bring an eclectic knowledge of showbiz to Beauty and the Bear along with a dose of perverse humour.</p><hr><h2>Miz Ima Starr</h2><img data-img="blogpic-imastarr.jpg" alt=""><p>Miz Ima Starr is a singing, wisecracking cabaret phenomenon of stage and small screen and the comic creation of performer and filmmaker Charles Bracewell. She most recently stunned TV audiences with three memorable appearances Channel 7’s hit show ‘Australia’s Got Talent’, and is currently wrapping production on her debut album ‘Start the Crescendo!’ – the follow-up to her critically acclaimed ‘Pop Object’ EP.</p><p>This drag supernova has presented eight theatrical cabaret shows to audiences across New Zealand and Australia, starred in numerous short films and a feature film, and made over 20 singing &amp; comedy television appearances since her ‘birth’ in 1991.</p><p>In addition to her work on stage, Starr has appeared as chanteuse and wit on over 20 New Zealand and Australian TV shows, including The Drum, Good Morning New Zealand, Nightline, 2 Newsnight, AM Adelaide, A Bit After Ten, and Havoc. She was also chosen to be profiled by 60 Minutes New Zealand.</p><p>Miz Ima Starr collaborated with techno supremos Baitercell in 1999 to record and release Trippin\', a remake of the 90’s rock classic by New Zealand superband PUSHPUSH. The song hit number four on the alternative radio charts, was selected to be a part of the soundtrack for the hit Kiwi film I\'ll Make You Happy, and was released by the famous Flying Nun label on the official soundtrack album. In 2001, she released her first EP CD Pop Object, which was reviewed as “pure pop genius” by DNA Magazine.</p><p>“The girl’s got it, and it’s about time some television station executive with foresight realizes it giving Ima the broader exposure she craves and richly deserves.” - DB Magazine</p><p class="bio-links"><strong>Follow Miz Ima Starr</strong> <a href="https://www.instagram.com/mizimastarr/" aria-label="Follow Miz Ima Starr on Instagram">Instagram</a> <a href="https://www.facebook.com/mizimastarrcabaret/" aria-label="Follow Miz Ima Starr on Facebook">Facebook</a> <a href="https://linktr.ee/mizimastarr">Linktree</a></p><hr><h2><a href=\'https://nathanlittle.com.au/\'>Nathan Little</a></h2><img data-img="blogpic-nathan.jpg" alt=""><p>Nathan Little was born in New Zealand with Samoan and Scottish heritage. His great great grandfather was poet Sir Thomas Bracken, writer of the New Zealand national anthem. His father dated Alby Mangel’s sister for a bit. In 2003 he received the South Australian GALA Youth Award for his work on groundbreaking film project I Can See Queerly Now. His short films have screened at festivals around the world and have featured in the Art Gallery of South Australia &amp; The South Australian Migration Museum.</p><p>In 2006 he established boutique production house Pixel Pro, specialising in video production, photography, graphic design and web design for creative organisations in South Australia including Come Out: The Australian Festival For Young People and ASSITEJ International.</p><p>His electro-pop supergroup The Bad Father have performed at the Adelaide Feast Festival, Adelaide Fringe Festival and the Melbourne Fringe Festival.</p><p>Nathan was crowned Southern Hibearnation Cub 2007, as part of an international event for the bear community managed by VicBears. He will feature in the 2009 Colours Of The Rainbow Calendar by Evolution Publishing. He is half of crazy electro-pop duo The Bad Father.</p><p>“A healthy fan base with an equally unhealthy offbeat sense of humour...able to tap into taboos with some controversial mileage left. Controversial. Unapologetic.” - Triple J</p><p class="bio-links"><strong>Follow Nathan Little</strong> <a href="https://www.instagram.com/nathan1ittle/" aria-label="Follow Nathan Little on Instagram">Instagram</a> <a href="https://www.facebook.com/nathan1ittle/" aria-label="Follow Nathan Little on Facebook">Facebook</a> <a href="https://nathanlittle.com.au/">nathanlittle.com.au</a></p><hr>',
         lead: "About",
         thumb: "",
         pic: "",
@@ -79,7 +79,7 @@ window.addEventListener("DOMContentLoaded", () => {
       2050: {
         title: "The Blow Waves live at Adelaide Feast Festival",
         body: '<p>Brewing in the seedy underbelly of Melbourne’s live scene for over two years The Blow Waves (ex Mavis’s dom Matt Thomas and ex. Love Outside Andromeda’s Jamie Slocombe) are fast becoming known for their iconic blend of disco infused punk and danceable anthems.</p><p>From Adelaide’s Feast Festival in 2006 to Sydney’s Gay &amp; Lesbian Mardi Gras party in 2008 (alongside Olivia Newton-John and Cyndi Lauper), The Blow Waves have been tearing up the live scene in Australia over the last year touring and playing to sell out crowds. For more info check out their official website.</p><p>We captured all the blood, sweat and synths on video as The Blow Waves took to the stage at the Edinburgh Castle Hotel to perform their first single "Little Bitch" at the Adelaide Feast Festival.</p>',
-        lead: 'We captured all the blood, sweat and synths on video as The Blow Waves took to the stage at the Edinburgh Castle Hotel to perform their fist single "Little Bitch" at the Adelaide Feast Festival.',
+        lead: 'We captured all the blood, sweat and synths on video as The Blow Waves took to the stage at the Edinburgh Castle Hotel to perform their first single "Little Bitch" at the Adelaide Feast Festival.',
         thumb: "featuredimage-blowwaves-150x150.jpg",
         pic: "blogpic-blowwaves.jpg",
         date: "Feb 09",
@@ -212,7 +212,6 @@ window.addEventListener("DOMContentLoaded", () => {
     intro:
       "Beauty &amp; The Bear is an interview-based TV series that showcases the work of high profile Australian Gay, Lesbian, Bisexual, Transgender, Intersex and Queer (GLBTIQ) artists across a dazzling range of art forms.",
     copyright: "© 2011 Beauty & The Bear",
-    recent: ["350", "2050", "468", "2286", "2299"],
   };
   const assets = {
     "logo.png": "logo.png",
@@ -620,8 +619,8 @@ window.addEventListener("DOMContentLoaded", () => {
           " " +
           link("about", "Read more") +
           "</p><hr>"
-        : "<h3>Recent posts</h3>" +
-          recent
+        : "<h3>News Archive</h3>" +
+          groups.news
             .map(
               (i) =>
                 '<a class="recent" href="#' +
@@ -678,7 +677,7 @@ window.addEventListener("DOMContentLoaded", () => {
         )
         .join("") +
       '</div></div><div class="welcome">' +
-      '<p class="intro"><strong>A time capsule of Australian queer arts.</strong> First broadcast in 2008, Beauty &amp; The Bear saw Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little interview artists from across Australia. Explore all eight episodes in this original series archive.</p>' +
+      '<p class="intro"><strong>Australian queer arts on screen.</strong> Join Miz&nbsp;Ima&nbsp;Starr and Nathan&nbsp;Little as they interview artists from across Australia.</p>' +
       '<a class="watch" href="#episodes">Watch every episode online</a></div>'
     );
   }
@@ -743,7 +742,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const synopsis = document.querySelector(".seen + p");
     if (synopsis) {
       synopsis.firstChild.textContent =
-        "Beauty & The Bear is an Australian queer arts series hosted by Miz Ima Starr and Nathan Little. It first aired on Channel 31 Adelaide in 2008. This archive brings together all eight episodes. ";
+        "Beauty & The Bear is an Australian queer arts series hosted by Miz Ima Starr and Nathan Little. It first aired on Channel 31 Adelaide in 2008. ";
     }
 
     for (const h of document.querySelectorAll("article>h2")) {
@@ -761,7 +760,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (form) {
       form.setAttribute("role", "search");
       const input = form.querySelector("input");
-      input.placeholder = "Search the archive";
+      input.placeholder = "Search the site";
       if (k.startsWith("search=")) input.value = decodeURIComponent(k.slice(7));
     }
   }
@@ -1096,7 +1095,7 @@ window.addEventListener("DOMContentLoaded", () => {
             : '<a class="jump" href="#watch" onclick="event.preventDefault();document.getElementById(\'watch\').scrollIntoView()">Watch now</a>'
           : "") +
         (p.date
-          ? '<small class="byline">From the archive · ' +
+          ? '<small class="byline">' +
             (published[k] || "14 February 2011") +
             "</small>"
           : "") +
@@ -1126,14 +1125,13 @@ window.addEventListener("DOMContentLoaded", () => {
     } else if (Object.hasOwn(groups, k))
       c =
         "<h1>" +
-        k[0].toUpperCase() +
-        k.slice(1) +
+        (k === "news" ? "Archive" : k[0].toUpperCase() + k.slice(1)) +
         "</h1>" +
         (k === "episodes"
           ? '<p class="guide">Miz Ima Starr and Nathan Little host eight episodes of Beauty &amp; The Bear, an Australian queer arts series first broadcast in Adelaide in 2008. Choose an episode to meet the guests and watch the show.</p>'
           : k === "videos"
             ? '<p class="guide">Watch the series preview, all eight episodes and the blooper reel. The Glace Chase interview and The Blow Waves performance are in Episode 1.</p>'
-            : '<p class="guide">Original announcements and festival stories from 2009 to 2011.</p>') +
+            : '') +
         groups[k].map((i) => entry(i, false)).join("") +
         (k === "videos" ? entry("extras", false) : "");
     else return (location.hash = "home");
